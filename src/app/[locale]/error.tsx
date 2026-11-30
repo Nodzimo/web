@@ -2,19 +2,16 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
-
-interface RetryHandler {
-	// biome-ignore lint/style/useShorthandFunctionType: Avoids false positive from Next client-boundary check.
-	(): void
-}
+import { getErrorDetails } from '@/app/_lib'
 
 type Props = {
-	error: Error & { digest?: string }
-	unstable_retry: RetryHandler
+	error: unknown
+	retry: () => void
 }
 
-export default function ErrorPage({ error, unstable_retry }: Props) {
+export default function ErrorPage({ error, retry }: Props) {
 	const t = useTranslations('ErrorPage')
+	const errorDetails = getErrorDetails(error)
 
 	useEffect(() => {
 		// Log the error to an error reporting service
@@ -24,29 +21,26 @@ export default function ErrorPage({ error, unstable_retry }: Props) {
 	return (
 		<div>
 			<h2>{t('somethingWentWrong')}</h2>
-			{error.digest && (
+			{errorDetails?.digest && (
 				<p>
 					{t('errorDigest')}
-					{error.digest}
+					{errorDetails.digest}
 				</p>
 			)}
-			{error.message && (
+			{errorDetails?.message && (
 				<details>
 					<summary>{t('errorMessage')}</summary>
-					<p className={'font-mono wrap-anywhere'}>{error.message}</p>
+					<p className={'font-mono wrap-anywhere'}>{errorDetails.message}</p>
 				</details>
 			)}
-			{error.stack && (
+			{errorDetails?.stack && (
 				<details>
 					<summary>{t('errorStack')}</summary>
-					<p className={'font-mono wrap-anywhere'}>{error.stack}</p>
+					<p className={'font-mono wrap-anywhere'}>{errorDetails.stack}</p>
 				</details>
 			)}
 			<button
-				onClick={
-					// Attempt to recover by re-fetching and re-rendering the segment
-					() => unstable_retry()
-				}
+				onClick={retry} // Attempt to recover by re-fetching and re-rendering the segment
 				type={'button'}
 			>
 				{t('tryAgain')}

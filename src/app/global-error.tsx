@@ -1,19 +1,16 @@
 'use client' // Error boundaries must be Client Components
 
 import clsx from 'clsx'
-import { fontVariables } from './_lib'
-
-interface RetryHandler {
-	// biome-ignore lint/style/useShorthandFunctionType: Avoids false positive from Next client-boundary check.
-	(): void
-}
+import { fontVariables, getErrorDetails } from './_lib'
 
 type Props = {
-	error: Error & { digest?: string }
-	unstable_retry: RetryHandler
+	error: unknown
+	retry: () => void
 }
 
-export default function GlobalError({ error, unstable_retry }: Props) {
+export default function GlobalError({ error, retry }: Props) {
+	const errorDetails = getErrorDetails(error)
+
 	return (
 		// global-error must include html and body tags
 		<html className={clsx(fontVariables, 'h-full')} lang={'en'}>
@@ -30,22 +27,24 @@ export default function GlobalError({ error, unstable_retry }: Props) {
 					<h2>Something went wrong!</h2>
 					<button
 						className={'rounded bg-white py-1 text-black'}
-						onClick={() => unstable_retry()}
+						onClick={retry}
 						type={'button'}
 					>
 						Try again
 					</button>
-					{error.digest && <p>Error code: {error.digest}</p>}
-					{error.message && (
+					{errorDetails?.digest && <p>Error code: {errorDetails.digest}</p>}
+					{errorDetails?.message && (
 						<details>
 							<summary>Error message</summary>
-							<p className={'font-mono wrap-anywhere'}>{error.message}</p>
+							<p className={'font-mono wrap-anywhere'}>
+								{errorDetails.message}
+							</p>
 						</details>
 					)}
-					{error.stack && (
+					{errorDetails?.stack && (
 						<details>
 							<summary>Error stack</summary>
-							<p className={'font-mono wrap-anywhere'}>{error.stack}</p>
+							<p className={'font-mono wrap-anywhere'}>{errorDetails.stack}</p>
 						</details>
 					)}
 				</main>
