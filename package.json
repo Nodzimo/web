@@ -103,7 +103,7 @@
 		"@wrksz/themes": "1.0.0",
 		"clsx": "2.1.1",
 		"next": "16.2.12",
-		"next-intl": "4.13.4",
+		"next-intl": "4.16.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
 	},
