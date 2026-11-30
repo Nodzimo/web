@@ -36,6 +36,9 @@
 			"react": "recommended"
 		},
 		"rules": {
+			"correctness": {
+				"noNextAsyncClientComponent": "error"
+			},
 			"nursery": {
 				"noArrayDelete": "error",
 				"noAsyncPromiseFinally": "error",
@@ -86,7 +89,9 @@
 				"useEarlyContinue": "error",
 				"useGlobalRegexInMatchAll": "error",
 				"useGlobalRegexInReplaceAll": "error",
+				"useNextScriptForGoogleAnalytics": "error",
 				"usePackageJsonValidLicense": "error",
+				"useReactCompiler": "error",
 				"useTailwindShorthandClasses": "error",
 				"useTailwindSortedClasses": {
 					"fix": "safe",
@@ -98,7 +103,14 @@
 				"useValidCharacterComparison": "error",
 				"useValidNamespaceImports": "error"
 			},
+			"performance": {
+				"noImgElement": "error",
+				"noSyncScripts": "error",
+				"noUnwantedPolyfillio": "error",
+				"useGoogleFontPreconnect": "error"
+			},
 			"style": {
+				"noHeadElement": "error",
 				"noInferrableTypes": "error",
 				"noParameterAssign": "error",
 				"noUnusedTemplateLiteral": "error",
@@ -111,8 +123,10 @@
 				"useSingleVarDeclarator": "error"
 			},
 			"suspicious": {
+				"noDocumentImportInPage": "error",
 				"noGlobalIsFinite": "error",
-				"noGlobalIsNan": "error"
+				"noGlobalIsNan": "error",
+				"noHeadImportInDocument": "error"
 			}
 		}
 	},
