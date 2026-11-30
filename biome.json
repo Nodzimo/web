@@ -13,11 +13,6 @@
 			}
 		}
 	},
-	"css": {
-		"parser": {
-			"tailwindDirectives": true
-		}
-	},
 	"html": {
 		"formatter": {
 			"enabled": true
@@ -42,17 +37,88 @@
 		},
 		"rules": {
 			"nursery": {
+				"noArrayDelete": "error",
+				"noAsyncPromiseFinally": "error",
+				"noAwaitInPromiseMethods": "error",
+				"noBufferConstructor": "error",
+				"noChainedComparison": "error",
+				"noConfusingArraySplice": "error",
+				"noConstantComparisons": "error",
+				"noDuplicateTypeConstituents": "error",
+				"noDynamicRequire": "error",
+				"noImmediateMutation": "error",
+				"noInvalidFetchOptions": "error",
+				"noInvalidPropertyInitValue": "error",
+				"noInvalidRemoveEventListener": "error",
+				"noLateCurrentTargetAccess": "error",
+				"noLateEventControl": "error",
+				"noMissingThrow": "error",
+				"noMisusedSpread": "error",
 				"noNegationInEqualityCheck": "error",
+				"noNewArray": "error",
+				"noNumberArgumentOutOfRange": "error",
+				"noObjectLiteralComparison": "error",
+				"noRedundantTypeConstituents": "error",
+				"noTailwindConflictingClasses": "error",
+				"noTailwindLegacyUtilities": "error",
+				"noTripleSlashReference": "error",
 				"noUndeclaredClasses": "error",
+				"noUninvokedArrayCallback": "error",
+				"noUnresolvedDefaultImport": "error",
 				"noUnusedClasses": "error",
+				"noUselessBind": "error",
+				"noUselessDefaultAssignment": "error",
+				"noUselessFallbackInSpread": "error",
+				"noUselessNestedTernary": "error",
+				"noUselessParameterPropertyAssignment": "error",
+				"noUselessQualifier": "error",
+				"noUselessSetConstruction": "error",
+				"noUselessSpread": "error",
+				"noYamlEmptyMapKeys": "error",
+				"noYamlEmptyMapValues": "error",
+				"noYamlEmptySequenceEntries": "error",
+				"useAtomicUpdates": "error",
+				"useCatchErrorName": "error",
+				"useConsistentBooleanName": "error",
+				"useConsistentFontWeightNotation": "error",
+				"useConsistentIndexedObjectStyle": "error",
+				"useConsistentTupleLabels": "error",
+				"useEarlyContinue": "error",
+				"useGlobalRegexInMatchAll": "error",
+				"useGlobalRegexInReplaceAll": "error",
+				"usePackageJsonValidLicense": "error",
+				"useTailwindShorthandClasses": "error",
 				"useTailwindSortedClasses": {
 					"fix": "safe",
 					"level": "error"
-				}
+				},
+				"useTailwindStaticClassStrings": "error",
+				"useTailwindVariablesShorthand": "error",
+				"useTopLevelRequire": "error",
+				"useValidCharacterComparison": "error",
+				"useValidNamespaceImports": "error"
 			},
 			"style": {
-				"noUnusedTemplateLiteral": "error"
+				"noInferrableTypes": "error",
+				"noParameterAssign": "error",
+				"noUnusedTemplateLiteral": "error",
+				"noUselessElse": "error",
+				"useAsConstAssertion": "error",
+				"useDefaultParameterLast": "error",
+				"useEnumInitializers": "error",
+				"useNumberNamespace": "error",
+				"useSelfClosingElements": "error",
+				"useSingleVarDeclarator": "error"
+			},
+			"suspicious": {
+				"noGlobalIsFinite": "error",
+				"noGlobalIsNan": "error"
 			}
+		}
+	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
 		}
 	},
 	"overrides": [
@@ -67,6 +133,21 @@
 			"includes": ["package.json"]
 		}
 	],
+	"tailwind": {
+		"mergeFunctions": [
+			"clsx",
+			"tw",
+			"twMerge",
+			"twJoin",
+			"cn",
+			"cc",
+			"cnb",
+			"ctl",
+			"mcn",
+			"ccn"
+		],
+		"stylesheet": "./src/app/globals.css"
+	},
 	"vcs": {
 		"clientKind": "git",
 		"enabled": true,
