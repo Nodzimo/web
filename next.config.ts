@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
 	devIndicators: {
 		position: 'bottom-right',
 	},
+	experimental: {
+		globalNotFound: true,
+	},
 	reactCompiler: true,
 	typedRoutes: true,
 }

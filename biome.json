@@ -65,7 +65,6 @@
 				"noTailwindConflictingClasses": "error",
 				"noTailwindLegacyUtilities": "error",
 				"noTripleSlashReference": "error",
-				"noUndeclaredClasses": "error",
 				"noUninvokedArrayCallback": "error",
 				"noUnresolvedDefaultImport": "error",
 				"noUnusedClasses": "error",

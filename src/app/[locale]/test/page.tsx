@@ -2,22 +2,19 @@ import { Card } from '@nodzimo/ui'
 import { Button } from '@nodzimo/ui/client'
 import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
-import { Link, useStaticLocale } from '@/i18n'
-import { getMetadataTranslations } from '../_lib/metadata'
+import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n'
 import { ThrowErrorButton } from './_components'
 
-export async function generateMetadata({
-	params,
-}: PageProps<'/[locale]/test'>): Promise<Metadata> {
-	const { t } = await getMetadataTranslations(params, 'TestPage')
+export async function generateMetadata(): Promise<Metadata> {
+	const t = await getTranslations('TestPage')
 
 	return {
 		title: t('title'),
 	}
 }
 
-export default function TestPage({ params }: PageProps<'/[locale]/test'>) {
-	useStaticLocale(params)
+export default function TestPage() {
 	const t = useTranslations('TestPage')
 
 	return (

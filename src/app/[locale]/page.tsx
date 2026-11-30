@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl'
-import { Link, useStaticLocale } from '@/i18n'
+import { Link } from '@/i18n'
 
-export default function IndexPage({ params }: PageProps<'/[locale]'>) {
-	useStaticLocale(params)
+export default function IndexPage() {
 	const t = useTranslations('IndexPage')
 
 	return (

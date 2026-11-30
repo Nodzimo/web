@@ -1,12 +1,16 @@
 import clsx from 'clsx'
+import type { Metadata } from 'next'
 import { fontVariables } from './_lib'
+import '@nodzimo/ui/styles.css'
+import './globals.css'
 
-export default function NotFound() {
+export const metadata: Metadata = {
+	title: '404 | Nodzimo',
+}
+
+export default function GlobalNotFound() {
 	return (
 		<html className={clsx(fontVariables, 'h-full')} lang={'en'}>
-			<head>
-				<title>404 | Nodzimo</title>
-			</head>
 			<body
 				className={
 					'flex min-h-full flex-col items-center justify-center bg-red-500 font-bold'

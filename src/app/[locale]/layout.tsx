@@ -1,15 +1,15 @@
 import clsx from 'clsx'
 import type { Metadata } from 'next'
-import { getMessages } from 'next-intl/server'
+import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { fontVariables } from '@/app/_lib'
-import { routing, setStaticLocaleFromParams } from '@/i18n'
+import { routing } from '@/i18n'
 import { Footer, Header, Main, Providers } from './_components'
-import { getMetadataTranslations } from './_lib'
+import '@nodzimo/ui/styles.css'
+import '../globals.css'
 
-export async function generateMetadata({
-	params,
-}: LayoutProps<'/[locale]'>): Promise<Metadata> {
-	const { locale, t } = await getMetadataTranslations(params, 'Metadata')
+export async function generateMetadata(): Promise<Metadata> {
+	const locale = await getLocale()
+	const t = await getTranslations('Metadata')
 	const title = t('title')
 
 	return {
@@ -27,10 +27,9 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({
 	children,
-	params,
 }: LayoutProps<'/[locale]'>) {
-	const locale = await setStaticLocaleFromParams(params)
-	const { ErrorPage } = await getMessages({ locale })
+	const locale = await getLocale()
+	const { ErrorPage } = await getMessages()
 	const clientMessages = { ErrorPage }
 	const { region } = new Intl.Locale(locale)
 	console.debug(`[SN] Locale: ${locale}, Region: ${region}`)

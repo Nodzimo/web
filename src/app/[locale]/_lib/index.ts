@@ -1,1 +1,0 @@
-export { getMetadataTranslations } from './metadata'
