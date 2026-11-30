@@ -33,13 +33,13 @@ export default function ErrorPage({ error, unstable_retry }: Props) {
 			{error.message && (
 				<details>
 					<summary>{t('errorMessage')}</summary>
-					<p className={'wrap-anywhere font-mono'}>{error.message}</p>
+					<p className={'font-mono wrap-anywhere'}>{error.message}</p>
 				</details>
 			)}
 			{error.stack && (
 				<details>
 					<summary>{t('errorStack')}</summary>
-					<p className={'wrap-anywhere font-mono'}>{error.stack}</p>
+					<p className={'font-mono wrap-anywhere'}>{error.stack}</p>
 				</details>
 			)}
 			<button

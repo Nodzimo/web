@@ -44,7 +44,7 @@ The intentionally bare `<ThemeProvider>` currently matches the relevant shadcn/u
 `@wrksz/themes` defaults:
 
 | Behavior                                       | shadcn/ui example           | `@wrksz/themes` default                   | Application decision     |
-|------------------------------------------------|-----------------------------|-------------------------------------------|--------------------------|
+| ---------------------------------------------- | --------------------------- | ----------------------------------------- | ------------------------ |
 | Apply the resolved theme through a class       | `attribute="class"`         | `attribute="class"`                       | Rely on the default      |
 | Start from the operating-system preference     | `defaultTheme="system"`     | `"system"` when system support is enabled | Rely on the default      |
 | Listen to the operating-system preference      | `enableSystem`              | `enableSystem={true}`                     | Rely on the default      |
@@ -84,14 +84,14 @@ through distracting intermediate colors.
 The intended composition is:
 
 ```tsx
-<html suppressHydrationWarning>
-<body>
-<ThemeProvider>
-    <NextIntlClientProvider messages={messages}>
-        {children}
-    </NextIntlClientProvider>
-</ThemeProvider>
-</body>
+;<html suppressHydrationWarning>
+	<body>
+		<ThemeProvider>
+			<NextIntlClientProvider messages={messages}>
+				{children}
+			</NextIntlClientProvider>
+		</ThemeProvider>
+	</body>
 </html>
 ```
 
@@ -139,9 +139,9 @@ The item boundary is intentionally small:
 
 ```tsx
 export type ThemeToggleItem = {
-    icon: ReactElement
-    label: string
-    value: ThemeSelection
+	icon: ReactElement
+	label: string
+	value: ThemeSelection
 }
 ```
 
@@ -159,7 +159,7 @@ The explicit annotation is sufficient:
 
 ```tsx
 const themeItems: ThemeToggleItem[] = [
-    // Localized items
+	// Localized items
 ]
 ```
 

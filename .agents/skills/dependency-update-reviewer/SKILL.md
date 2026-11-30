@@ -39,81 +39,81 @@ Start by deciding which mode applies:
 ## Pre-Update Workflow
 
 1. Inspect working tree and available candidates.
-    - Run `git status --short`.
-    - If the package manager is Bun, run `bun outdated`.
-    - If this project defines a wrapper script such as `bun run deps:outdated`, prefer it when the user wants the
-      project's normal workflow.
-    - Treat outdated output as a candidate list, not as a lockfile truth. Confirm exact latest/current versions from npm
-      metadata or official release pages when risk matters.
+   - Run `git status --short`.
+   - If the package manager is Bun, run `bun outdated`.
+   - If this project defines a wrapper script such as `bun run deps:outdated`, prefer it when the user wants the
+     project's normal workflow.
+   - Treat outdated output as a candidate list, not as a lockfile truth. Confirm exact latest/current versions from npm
+     metadata or official release pages when risk matters.
 
 2. Select review scope.
-    - Include direct runtime dependencies and devDependencies.
-    - Prioritize frameworks, compilers, bundlers, linters, type systems, CSS tooling, i18n tooling, test/build tooling,
-      and packages with major/minor updates.
-    - For large update sets, group low-risk patch updates and spend research time on high-risk packages first.
+   - Include direct runtime dependencies and devDependencies.
+   - Prioritize frameworks, compilers, bundlers, linters, type systems, CSS tooling, i18n tooling, test/build tooling,
+     and packages with major/minor updates.
+   - For large update sets, group low-risk patch updates and spend research time on high-risk packages first.
 
 3. Research upstream and local usage using the shared research workflow below.
 
 4. Report an update plan.
-    - Say which packages are safe to update together.
-    - Say which packages should be updated separately.
-    - Say which packages should wait or need migration work first.
-    - Recommend checks to run after the update.
+   - Say which packages are safe to update together.
+   - Say which packages should be updated separately.
+   - Say which packages should wait or need migration work first.
+   - Recommend checks to run after the update.
 
 ## Post-Update Workflow
 
 1. Inspect exact local update scope.
-    - Run `git status --short`.
-    - Run `git diff -- package.json bun.lock package-lock.json pnpm-lock.yaml yarn.lock`.
-    - If useful, run `python .agents/skills/dependency-update-reviewer/scripts/changed_dependencies.py`.
-    - Identify each changed direct dependency and version pair.
+   - Run `git status --short`.
+   - Run `git diff -- package.json bun.lock package-lock.json pnpm-lock.yaml yarn.lock`.
+   - If useful, run `python .agents/skills/dependency-update-reviewer/scripts/changed_dependencies.py`.
+   - Identify each changed direct dependency and version pair.
 
 2. Research upstream and local usage using the shared research workflow below.
 
 3. Report commit readiness.
-    - Say whether the existing dependency diff is reasonable to commit.
-    - Name required local code/config changes, if any.
-    - Recommend checks to run before commit or production readiness.
-    - For Biome updates, verify whether `biome.json`/`biome.jsonc` changed with the dependency update. If it did not,
-      run the local migration script when available, or recommend `biome migrate --write` before treating the update as
-      complete.
+   - Say whether the existing dependency diff is reasonable to commit.
+   - Name required local code/config changes, if any.
+   - Recommend checks to run before commit or production readiness.
+   - For Biome updates, verify whether `biome.json`/`biome.jsonc` changed with the dependency update. If it did not,
+     run the local migration script when available, or recommend `biome migrate --write` before treating the update as
+     complete.
 
 ## Shared Research Workflow
 
 1. Classify each update.
-    - Use SemVer terms exactly: `major.minor.patch`.
-    - `major`: first number changed.
-    - `minor`: middle number changed.
-    - `patch`: last number changed.
-    - Treat `latest`, prereleases, canaries, date versions, and non-SemVer ranges as higher risk until verified from
-      official sources.
+   - Use SemVer terms exactly: `major.minor.patch`.
+   - `major`: first number changed.
+   - `minor`: middle number changed.
+   - `patch`: last number changed.
+   - Treat `latest`, prereleases, canaries, date versions, and non-SemVer ranges as higher risk until verified from
+     official sources.
 
 2. Research official upstream sources.
-    - Prefer the package's official GitHub releases, changelog, migration guide, docs, and linked PRs.
-    - Read `references/dependency-sources.md` for known official sources and project-specific review focus.
-    - If the reference has no entry or looks stale, verify via npm package metadata and official docs before using
-      search results.
-    - For current release notes, changelogs, dates, and PR contents, browse the web and cite sources in the answer.
+   - Prefer the package's official GitHub releases, changelog, migration guide, docs, and linked PRs.
+   - Read `references/dependency-sources.md` for known official sources and project-specific review focus.
+   - If the reference has no entry or looks stale, verify via npm package metadata and official docs before using
+     search results.
+   - For current release notes, changelogs, dates, and PR contents, browse the web and cite sources in the answer.
 
 3. Check local usage.
-    - Search with `rg` for imports, config keys, CLI usage, generated files, and package-specific APIs.
-    - Check both app code and project tooling files: `src`, `scripts`, config files, `messages`, `.agents`, `.idea` only
-      when relevant.
-    - For framework/tooling updates, inspect config and scripts even when there are few direct imports.
+   - Search with `rg` for imports, config keys, CLI usage, generated files, and package-specific APIs.
+   - Check both app code and project tooling files: `src`, `scripts`, config files, `messages`, `.agents`, `.idea` only
+     when relevant.
+   - For framework/tooling updates, inspect config and scripts even when there are few direct imports.
 
 4. Decide impact.
-    - Mark each dependency as one of:
-        - `No action`: upstream changes do not touch local usage.
-        - `Watch`: likely safe, but release notes mention nearby behavior or weakly-covered paths.
-        - `Action needed`: local code/config/scripts should change.
-        - `Blocked`: cannot decide without a failing check, missing source, or user choice.
-    - Name the exact local files or commands involved.
+   - Mark each dependency as one of:
+     - `No action`: upstream changes do not touch local usage.
+     - `Watch`: likely safe, but release notes mention nearby behavior or weakly-covered paths.
+     - `Action needed`: local code/config/scripts should change.
+     - `Blocked`: cannot decide without a failing check, missing source, or user choice.
+   - Name the exact local files or commands involved.
 
 5. Recommend verification.
-    - Prefer the smallest relevant checks.
-    - For this Bun/Next project, common checks are `bun run type:check`, `bun run check:lint`, `bun run i18n:check`,
-      `bun run check:deps`, `bun run project:audit`, and `bun run build`.
-    - Recommend `bun run project:verify` only when production readiness or broad framework behavior is in scope.
+   - Prefer the smallest relevant checks.
+   - For this Bun/Next project, common checks are `bun run type:check`, `bun run check:lint`, `bun run i18n:check`,
+     `bun run check:deps`, `bun run project:audit`, and `bun run build`.
+   - Recommend `bun run project:verify` only when production readiness or broad framework behavior is in scope.
 
 ## Report Format
 

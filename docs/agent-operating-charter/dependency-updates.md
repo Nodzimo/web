@@ -51,13 +51,13 @@
   `@typescript/native` for the 7.0 CLI) is useful for standalone `tsc` experiments, but it does not make this app a
   real TypeScript 7 Next project because Next still type-checks through the TypeScript 6 API path.
 - Revisit the update only when all the following are true:
-    - Next.js stable includes TypeScript 7 support or a documented stable replacement for its TypeScript Compiler API
-      integration.
-    - TypeScript 7.1 or later exposes the API surface expected by framework/tooling integrations, or Next no longer
-      requires that API for this project path.
-    - `bun run type:check`, `bun run project:audit`, and `bun run build` pass from a clean Bun install without invoking
-      another package manager.
+  - Next.js stable includes TypeScript 7 support or a documented stable replacement for its TypeScript Compiler API
+    integration.
+  - TypeScript 7.1 or later exposes the API surface expected by framework/tooling integrations, or Next no longer
+    requires that API for this project path.
+  - `bun run type:check`, `bun run project:audit`, and `bun run build` pass from a clean Bun install without invoking
+    another package manager.
 - Track upstream:
-    - [TypeScript 7.0 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
-    - [Next.js discussion: Add support for TypeScript 7](https://github.com/vercel/next.js/discussions/95633)
-    - [Next.js PR: Add experimental TypeScript CLI backend](https://github.com/vercel/next.js/pull/95639)
+  - [TypeScript 7.0 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+  - [Next.js discussion: Add support for TypeScript 7](https://github.com/vercel/next.js/discussions/95633)
+  - [Next.js PR: Add experimental TypeScript CLI backend](https://github.com/vercel/next.js/pull/95639)

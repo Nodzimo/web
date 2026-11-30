@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import type { Metadata } from 'next'
 import { getMessages } from 'next-intl/server'
 import { fontVariables } from '@/app/_lib'
@@ -36,7 +37,10 @@ export default async function LocaleLayout({
 
 	return (
 		<html
-			className={`${fontVariables} nui-interactive nui-surface nui-boundaries nui-links h-full antialiased`}
+			className={clsx(
+				fontVariables,
+				'nui-interactive nui-surface nui-boundaries nui-links h-full antialiased',
+			)}
 			dir={locale === 'ar' ? 'rtl' : 'ltr'}
 			lang={locale}
 			suppressHydrationWarning

@@ -19,10 +19,10 @@
 - Avoid `bun run ui-kit:link` and `bun link @nodzimo/ui` for Next/Turbopack.
   Linked/junction packages can fail Turbopack resolution even when Node, Bun, and the IDE resolve them correctly.
   Related upstream issues:
-    - https://github.com/vercel/next.js/issues/85057
-    - https://github.com/vercel/next.js/issues/77562
-    - https://github.com/vercel/next.js/issues/65125
-    - https://github.com/vercel/next.js/issues/64472
+  - https://github.com/vercel/next.js/issues/85057
+  - https://github.com/vercel/next.js/issues/77562
+  - https://github.com/vercel/next.js/issues/65125
+  - https://github.com/vercel/next.js/issues/64472
 - `turbopack.root` is the official linked-package workaround: Turbopack only resolves files inside its root, and linked
   dependencies outside the project root require setting the root to the parent of both the app and linked dependency. Do
   not use that workaround here unless the parent folder becomes a real workspace/monorepo root with its own
@@ -35,10 +35,10 @@
   problem, document the exact error it fixes, and verify that removing it still fails.
 - Keep `reactCompiler: true` enabled in this app; the UI kit also uses React Compiler for its client entry.
 - Import UI kit exports only from public entrypoints:
-    - `@nodzimo/ui` for RSC-safe/core exports.
-    - `@nodzimo/ui/client` for client-boundary exports.
-    - `@nodzimo/ui/styles.css` for the compiled global stylesheet.
-    - `@nodzimo/ui/theme.css` for Tailwind compiler theme mappings in Tailwind consumers.
+  - `@nodzimo/ui` for RSC-safe/core exports.
+  - `@nodzimo/ui/client` for client-boundary exports.
+  - `@nodzimo/ui/styles.css` for the compiled global stylesheet.
+  - `@nodzimo/ui/theme.css` for Tailwind compiler theme mappings in Tailwind consumers.
 - Keep the two CSS entrypoints separate. `styles.css` is browser-ready runtime CSS containing components, raw
   `--nui-*` token values, animations, and opt-in foundation classes. `theme.css` is compiler input that teaches the
   app's Tailwind build to generate consumer-authored utilities such as `bg-nui-card`, `ring-nui-ring`, variants, and

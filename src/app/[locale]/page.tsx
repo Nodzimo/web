@@ -8,7 +8,7 @@ export default function IndexPage({ params }: PageProps<'/[locale]'>) {
 	return (
 		<div className={'flex flex-col gap-2'}>
 			<Link href={'/test'}>{t('testPageLink')}</Link>
-			<h1 className={'font-bold text-2xl'}>{t('title')}</h1>
+			<h1 className={'text-2xl font-bold'}>{t('title')}</h1>
 			<blockquote className={'whitespace-pre-line'}>
 				{t('description')}
 			</blockquote>

@@ -1,8 +1,9 @@
+import clsx from 'clsx'
 import { fontVariables } from './_lib'
 
 export default function NotFound() {
 	return (
-		<html className={`${fontVariables} h-full`} lang={'en'}>
+		<html className={clsx(fontVariables, 'h-full')} lang={'en'}>
 			<head>
 				<title>404 | Nodzimo</title>
 			</head>

@@ -41,34 +41,37 @@ Good for existing `clsx(...)` usage:
 
 ```tsx
 const triggerClassName = clsx(
-    'flex min-h-10 w-full items-center justify-between',
-    'gap-2 rounded-md border px-3 py-2',
-    'text-sm shadow-sm transition-colors',
-    'hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2',
-    'disabled:cursor-not-allowed disabled:opacity-50',
-    'data-[state=open]:bg-neutral-100',
-    className,
+	'flex min-h-10 w-full items-center justify-between',
+	'gap-2 rounded-md border px-3 py-2',
+	'text-sm shadow-sm transition-colors',
+	'hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2',
+	'disabled:cursor-not-allowed disabled:opacity-50',
+	'data-[state=open]:bg-neutral-100',
+	className,
 )
 ```
 
 Good for plain JSX when a multiline expression is clearer:
 
 ```tsx
-<main
-    className={
-        'flex min-h-full flex-col items-center justify-center gap-6 px-4 py-10 text-center'
-    }
+;<main
+	className={
+		'flex min-h-full flex-col items-center justify-center gap-6 px-4 py-10 text-center'
+	}
 >
-    {children}
+	{children}
 </main>
 ```
 
 Avoid:
 
 ```tsx
-<main
-    className={'flex min-h-full flex-col items-center justify-center gap-6 px-4 py-10 text-center hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 data-[state=open]:bg-neutral-100'}>
-    {children}
+;<main
+	className={
+		'flex min-h-full flex-col items-center justify-center gap-6 px-4 py-10 text-center hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 data-[state=open]:bg-neutral-100'
+	}
+>
+	{children}
 </main>
 ```
 
@@ -76,7 +79,7 @@ Also avoid introducing abstractions only as a line-break mechanism:
 
 ```ts
 const styles = {
-    main: '...',
+	main: '...',
 }
 ```
 

@@ -24,29 +24,29 @@ Keep the skill body focused on the steps to take. Keep durable rendering concept
 ## Workflow
 
 1. Identify the route and boundary.
-    - Is the file a page/layout/loading/not-found/error/template or a normal component?
-    - Is it inside `src/app/[locale]`, root `src/app`, or a client component tree?
-    - Does it import from `@nodzimo/ui` or `@nodzimo/ui/client` correctly?
+   - Is the file a page/layout/loading/not-found/error/template or a normal component?
+   - Is it inside `src/app/[locale]`, root `src/app`, or a client component tree?
+   - Does it import from `@nodzimo/ui` or `@nodzimo/ui/client` correctly?
 
 2. Classify the need.
-    - Static content, locale setup, metadata, server data, or secrets: prefer Server Component and SSG/cache.
-    - State, event handlers, browser APIs, custom client hooks, or unsafe third-party UI: use a Client Component
-      boundary.
-    - Request-time data such as `headers()`, `cookies()`, `searchParams`, uncached fetches, auth/session, or
-      `connection()`: expect dynamic rendering unless the data is moved, cached, or handled on the client.
+   - Static content, locale setup, metadata, server data, or secrets: prefer Server Component and SSG/cache.
+   - State, event handlers, browser APIs, custom client hooks, or unsafe third-party UI: use a Client Component
+     boundary.
+   - Request-time data such as `headers()`, `cookies()`, `searchParams`, uncached fetches, auth/session, or
+     `connection()`: expect dynamic rendering unless the data is moved, cached, or handled on the client.
 
 3. Preserve static rendering when intended.
-    - In localized pages/layouts, keep `setRequestLocale` / `useStaticLocale(params)` before server `next-intl` APIs.
-    - Avoid `searchParams` in pages that should remain SSG.
-    - Keep providers deep and thin.
+   - In localized pages/layouts, keep `setRequestLocale` / `useStaticLocale(params)` before server `next-intl` APIs.
+   - Avoid `searchParams` in pages that should remain SSG.
+   - Keep providers deep and thin.
 
 4. Diagnose boundary errors.
-    - For `createContext is not a function`, `useState` in Server Component, or similar failures, inspect the import
-      chain from the route through local components and package entrypoints.
-    - Check whether a third-party package or UI-kit root import is being evaluated in the RSC graph.
-    - Inspect `.next/server/chunks` only after reproducing with `bun run build`.
+   - For `createContext is not a function`, `useState` in Server Component, or similar failures, inspect the import
+     chain from the route through local components and package entrypoints.
+   - Check whether a third-party package or UI-kit root import is being evaluated in the RSC graph.
+   - Inspect `.next/server/chunks` only after reproducing with `bun run build`.
 
 5. Verify.
-    - Use `bun run type:check` for route/types.
-    - Use `bun run build` when rendering mode, routing, metadata, providers, i18n, or App Router special files changed.
-    - Watch the route table. Current localized routes should stay static/SSG unless dynamic rendering is intentional.
+   - Use `bun run type:check` for route/types.
+   - Use `bun run build` when rendering mode, routing, metadata, providers, i18n, or App Router special files changed.
+   - Watch the route table. Current localized routes should stay static/SSG unless dynamic rendering is intentional.

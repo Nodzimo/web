@@ -1,5 +1,6 @@
 'use client' // Error boundaries must be Client Components
 
+import clsx from 'clsx'
 import { fontVariables } from './_lib'
 
 interface RetryHandler {
@@ -15,7 +16,7 @@ type Props = {
 export default function GlobalError({ error, unstable_retry }: Props) {
 	return (
 		// global-error must include html and body tags
-		<html className={`${fontVariables} h-full`} lang={'en'}>
+		<html className={clsx(fontVariables, 'h-full')} lang={'en'}>
 			<head>
 				<title>Error | Nodzimo</title>
 			</head>
@@ -24,7 +25,7 @@ export default function GlobalError({ error, unstable_retry }: Props) {
 					'flex min-h-full flex-col items-center justify-center bg-red-500'
 				}
 			>
-				<h1 className={'font-bold font-mono text-6xl'}>ERROR</h1>
+				<h1 className={'font-mono text-6xl font-bold'}>ERROR</h1>
 				<main className={'flex flex-col gap-2 text-white'}>
 					<h2>Something went wrong!</h2>
 					<button
@@ -38,13 +39,13 @@ export default function GlobalError({ error, unstable_retry }: Props) {
 					{error.message && (
 						<details>
 							<summary>Error message</summary>
-							<p className={'wrap-anywhere font-mono'}>{error.message}</p>
+							<p className={'font-mono wrap-anywhere'}>{error.message}</p>
 						</details>
 					)}
 					{error.stack && (
 						<details>
 							<summary>Error stack</summary>
-							<p className={'wrap-anywhere font-mono'}>{error.stack}</p>
+							<p className={'font-mono wrap-anywhere'}>{error.stack}</p>
 						</details>
 					)}
 				</main>

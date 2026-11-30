@@ -122,27 +122,34 @@ for (const file of localeFiles) {
 	}
 
 	if (
-		missing.length > 0 ||
-		extra.length > 0 ||
-		placeholderMismatches.length > 0
+		!(
+			missing.length > 0 ||
+			extra.length > 0 ||
+			placeholderMismatches.length > 0
+		)
 	) {
-		hasErrors = true
-		console.error(`\n${locale}:`)
+		continue
+	}
 
-		if (missing.length > 0) {
-			console.error(`  Missing keys: ${missing.join(', ')}`)
-		}
+	hasErrors = true
+	console.error(`\n${locale}:`)
 
-		if (extra.length > 0) {
-			console.error(`  Extra keys: ${extra.join(', ')}`)
-		}
+	if (missing.length > 0) {
+		console.error(`  Missing keys: ${missing.join(', ')}`)
+	}
 
-		if (placeholderMismatches.length > 0) {
-			console.error('  ICU placeholder mismatches:')
-			for (const mismatch of placeholderMismatches) {
-				console.error(`    - ${mismatch}`)
-			}
-		}
+	if (extra.length > 0) {
+		console.error(`  Extra keys: ${extra.join(', ')}`)
+	}
+
+	if (!(placeholderMismatches.length > 0)) {
+		continue
+	}
+
+	console.error('  ICU placeholder mismatches:')
+
+	for (const mismatch of placeholderMismatches) {
+		console.error(`    - ${mismatch}`)
 	}
 }
 
