@@ -33,8 +33,9 @@
 }
 ```
 
-- Import Tailwind/global CSS once from `src/app/layout.tsx`. Do not re-import `@import "tailwindcss"` in a root
-  404-specific stylesheet.
+- The locale root layout and standalone global 404 each import the shared stylesheets as independent document
+  entrypoints. Keep one `globals.css` Tailwind input; do not create a separate 404 stylesheet. See
+  [Layouts And Shell](layouts-and-shell.md).
 - Import the UI kit compiled stylesheet before this app's `./globals.css` so app-level globals, CSS variables, and
   overrides have the final cascade position.
 - In `globals.css`, import `tailwindcss` first and `@nodzimo/ui/theme.css` immediately afterward, before app-owned

@@ -68,8 +68,6 @@ through distracting intermediate colors.
 
 ## Layout And Provider Placement
 
-- `src/app/layout.tsx` is a minimal pass-through required by the standalone root `not-found.tsx`; it does not own the
-  localized document markup.
 - `src/app/[locale]/layout.tsx` owns `<html>` and `<body>` for normal localized routes. Put the theme hydration contract
   on its `<html>` element.
 - Keep the application-wide `ThemeProvider` in the route-local `Providers` composition component, outside
@@ -78,8 +76,8 @@ through distracting intermediate colors.
   must not be marked `'use client'`.
 - Import interactive hooks such as `useTheme` from `@wrksz/themes/client` only inside Client Components such as the
   theme toggle.
-- The standalone root 404 is currently outside the theme provider and is intentionally not part of the themed localized
-  shell. Do not place a provider outside its full `<html>` document merely to theme that fallback.
+- The standalone global 404 is outside the theme provider and intentionally does not use the localized shell. Its
+  document ownership follows [Layouts And Shell](layouts-and-shell.md); do not place a provider outside its `<html>`.
 
 The intended composition is:
 

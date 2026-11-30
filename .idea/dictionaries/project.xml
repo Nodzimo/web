@@ -14,6 +14,7 @@
       <w>archi</w>
       <w>bunx</w>
       <w>cmds</w>
+      <w>codemods</w>
       <w>cpuinfo</w>
       <w>cyrillic</w>
       <w>depcruise</w>
@@ -27,7 +28,9 @@
       <w>ortho</w>
       <w>pathlib</w>
       <w>pathnames</w>
+      <w>prerender</w>
       <w>prerendered</w>
+      <w>prerendering</w>
       <w>returncode</w>
       <w>shadcn</w>
       <w>shadcn's</w>

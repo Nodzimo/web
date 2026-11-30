@@ -1,41 +1,54 @@
 # next-intl And Static Rendering
 
-- `[locale]/layout.tsx` is responsible for validating locale params and calling `setRequestLocale` through
-  `setStaticLocaleFromParams`.
-- In `generateMetadata`, pass the locale explicitly to `getTranslations`, e.g. `getTranslations({locale, namespace})`.
-- For localized route metadata under `src/app/[locale]`, prefer the route-local `getMetadataTranslations` helper from
-  `src/app/[locale]/_lib` to get `{locale, params, t}` from `params` and a typed `next-intl` namespace, then return the
-  actual `Metadata` object explicitly in the page/layout.
-- Do not export both `metadata` and `generateMetadata` from the same route segment.
-- In pages/layout children that receive params, call `useStaticLocale(params)` or the async helper before server
-  `next-intl` APIs when static rendering matters.
-- Prefer translating interactive UI in a Server Component wrapper and passing the resulting labels and option data as
-  serializable props to a narrow Client Component. Follow the route-local `LocaleSwitcher` / `LocaleSwitcherSelect`
-  split and the detailed boundary below as the reference pattern.
-- Do not add a leaf component's message namespace to the route-wide `NextIntlClientProvider` when its messages can be
-  resolved by a Server Component wrapper. Provide client-side messages only when the translation genuinely depends on
-  client-only state and cannot be prepared on the server.
-- Keep the generated sitemap at `src/app/sitemap.ts`. Build localized sitemap URLs through `getPathname` from
-  `src/i18n/navigation` and `routing.locales`; do not hand-build locale prefixes.
-- With locale-prefix routing, default-locale sitemap URLs such as `/en` are expected. The root `/` is an entry point for
-  locale detection, not the canonical content URL.
-- For the current small static route set, use one sitemap entry per route with `alternates.languages` for all locales.
-  Move to per-locale entries only when localized pages need separate metadata such as distinct `lastModified` values.
-- Do not pass fake `params` props to special files. `loading.tsx` and `not-found.tsx` do not accept props.
-- Avoid server `useTranslations` in `loading.tsx`; use a neutral spinner/skeleton there. For translated loading states,
-  prefer page/layout-level `<Suspense fallback>` where locale is already known, or a client component when handling
-  client-side API state.
-- Localized `src/app/[locale]/not-found.tsx` may use `useTranslations`; it relies on locale setup from
-  `[locale]/layout.tsx`.
-- For catch-all routes that always 404, use `export const dynamic = 'force-static'` and call `notFound()`.
-- Keep the root `src/app/not-found.tsx` as a standalone static fallback for non-localized edge cases such as dotted
-  invalid URLs. Do not read `cookies()` or `headers()` there, and do not add a root-level next-intl provider just for
-  this file; either choice can make static routes dynamic or duplicate i18n setup.
-- Root `not-found.tsx` is outside `[locale]`, so do not use next-intl hooks or locale-aware navigation there. Use a
-  plain `<a href="/">` to return through the normal locale detection path.
-- If root `not-found.tsx` needs its own `<title>` or description, write a small `<head>` in that full-document fallback.
-  Do not rely on `metadata` exports from `not-found.tsx`; Next documents metadata support for `global-not-found.tsx`,
-  layouts, and pages, not ordinary `not-found.tsx`.
+## Central Locale Resolution
+
+`src/i18n/request.ts` owns locale resolution and validation. It reads the explicit `getRequestConfig` locale override
+first, otherwise awaits `rootParams.locale()`, validates with `hasLocale`, and loads that locale's messages. The
+namespace import follows the [next-intl routing setup](https://next-intl.dev/docs/routing/setup#with-nextroot-params);
+`localeOverride` is a local alias distinguishing an explicit translation locale from the route value.
+
+The root layout must be `src/app/[locale]/layout.tsx`: Next generates root-parameter getters from dynamic segments
+at or above that layout. A pass-through `src/app/layout.tsx` would move `[locale]` below the root layout and break this
+contract. See [Next root parameters](https://nextjs.org/docs/app/api-reference/functions/next-root-params).
+
+Keep `generateStaticParams` in the locale layout to prerender the supported locales. Server pages and metadata use
+`useTranslations`, `getTranslations`, and `getLocale` directly. The former `setRequestLocale` calls, static-locale
+helpers, and metadata-translation wrapper belonged to the legacy setup; do not restore them alongside root parameters.
+Root getters are server-only and are not available in Route Handlers or Server Actions. Outside the localized route
+context, provide an explicit supported locale to next-intl APIs instead of assuming a root parameter exists.
+
+`proxy.ts` imports `./i18n/routing` directly. The public i18n barrel also exports navigation, which reaches server
+translation and root-parameter code; importing that barrel into Proxy broke its build. Keep the direct import and its
+narrow IDE suppression rather than accepting a shorter barrel import. `request.ts` remains outside the barrel.
+
+## Metadata And Client Messages
+
+- Route metadata returns an explicit `Metadata` object using the central locale and translations. Do not export both
+  `metadata` and `generateMetadata` from one route segment.
+- Resolve interactive labels in Server Component wrappers and pass serializable data to narrow Client Components.
+  Do not send a leaf namespace through the route provider when its labels can be prepared on the server.
+- Client error boundaries are an intentional exception: the locale layout passes only `ErrorPage` messages to
+  `NextIntlClientProvider`. The [error-boundary contract](next-rendering-model.md#error-boundaries) explains that scope.
+- Keep `src/app/sitemap.ts`; build localized URLs with `getPathname` and `routing.locales`. Locale-prefixed default URLs
+  are canonical; `/` is the locale-detection entry point. The small static route set uses one entry per route with
+  `alternates.languages`, rather than duplicated per-locale entries without distinct metadata.
+
+## Not-Found Boundaries
+
+- `src/app/[locale]/not-found.tsx` remains a translated fallback inside the locale shell. The static `[...rest]` page
+  calls `notFound()` for unknown localized paths. Do not replace this boundary with a global-only 404.
+- `src/app/global-not-found.tsx` handles unmatched routes outside that shell. Keep `experimental.globalNotFound: true`:
+  this is the documented opt-in for a global fallback with a dynamic root layout. A bundler accepting the file without
+  the flag does not establish a supported configuration. See [Next not-found files](https://nextjs.org/docs/app/api-reference/file-conventions/not-found).
+- The global fallback has no locale layout or providers. It uses a fixed neutral-language document and a plain link to
+  `/`, where normal locale detection resumes. Do not read headers or cookies merely to localize it; this would add
+  request-time behavior to a standalone fallback. Reuse the existing presentation without merging it into the localized
+  error UI. Its CSS, fonts, and document ownership are defined in [Layouts And Shell](layouts-and-shell.md).
+- `global-not-found.tsx` supports a `metadata` export. Ordinary `not-found.tsx` does not provide the same metadata API.
+- `loading.tsx` and `not-found.tsx` do not receive route props. Keep loading UI locale-neutral unless a known locale can
+  be supplied through an appropriate Suspense or client boundary.
+- Check initial HTML as well as the HTTP status and hydrated page. An outstanding framework issue for some unmatched
+  paths is tracked in [the 404 HTML backlog](../../backlog/restore-unmatched-route-404-html.md).
 
 ## Locale Switcher Boundary
 

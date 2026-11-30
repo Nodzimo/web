@@ -52,7 +52,7 @@ Use Server Components for:
 
 - Static route shells and content.
 - `generateMetadata` and server metadata work.
-- Locale setup with `setRequestLocale` / route-local helpers.
+- Locale access through the central next-intl root-parameter configuration.
 - Server-only data access, secrets, and database/API calls.
 - Passing serializable data into small Client Components.
 
@@ -145,9 +145,8 @@ rendering during the build.
 
 In this project:
 
-- `[locale]/layout.tsx` validates locale params and calls `setRequestLocale` through `setStaticLocaleFromParams`.
-- Pages/layout children that receive params should call `useStaticLocale(params)` or the async helper before server
-  `next-intl` APIs when static rendering matters.
+- Follow [the central locale contract](../../../../docs/agent-operating-charter/next-intl-and-static-rendering.md)
+  for root parameters, validation, metadata, and special-file boundaries; do not duplicate its setup here.
 - Build route table output should remain static/SSG for the current localized routes unless dynamic rendering is
   intentional.
 

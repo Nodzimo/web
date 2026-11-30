@@ -22,8 +22,8 @@ See [docs/agent-operating-charter/stack.md](docs/agent-operating-charter/stack.m
 
 ## UI Kit Consumption
 
-`@nodzimo/ui` is consumed from the public package surface for production and through packed sibling-project tarballs for
-local unpublished UI-kit testing.
+`@nodzimo/ui` is consumed from its public package surface, using published packages for production and packed tarballs
+for local unpublished-package testing.
 
 See [docs/agent-operating-charter/ui-kit-consumption.md](docs/agent-operating-charter/ui-kit-consumption.md).
 
@@ -83,7 +83,7 @@ See [docs/agent-operating-charter/skills.md](docs/agent-operating-charter/skills
 ## Dependency Updates
 
 Dependency update review should combine official upstream research, local package usage, project verification commands,
-and package-specific notes for Next, Biome, Tailwind, next-intl, and the sibling UI kit.
+and package-specific notes for Next, Biome, Tailwind, next-intl, and `@nodzimo/ui`.
 
 See [docs/agent-operating-charter/dependency-updates.md](docs/agent-operating-charter/dependency-updates.md).
 
@@ -110,7 +110,8 @@ See [docs/agent-operating-charter/exports.md](docs/agent-operating-charter/expor
 
 ## Layouts And Shell
 
-Root and locale layouts should preserve the Next layout contract, app CSS order, thin providers, and shared font setup.
+The locale root layout and standalone fallbacks preserve document ownership, app CSS order, thin providers, and shared
+font setup.
 
 See [docs/agent-operating-charter/layouts-and-shell.md](docs/agent-operating-charter/layouts-and-shell.md).
 
@@ -130,8 +131,8 @@ See [docs/agent-operating-charter/next-rendering-model.md](docs/agent-operating-
 
 ## next-intl And Static Rendering
 
-Localized routes should preserve static rendering, correct locale setup, typed metadata helpers, sitemap behavior, and
-special-file constraints.
+Localized routes use central root-parameter locale resolution while preserving static rendering, metadata, sitemap
+behavior, and special-file boundaries.
 
 See [docs/agent-operating-charter/next-intl-and-static-rendering.md](docs/agent-operating-charter/next-intl-and-static-rendering.md).
 

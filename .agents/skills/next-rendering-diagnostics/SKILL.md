@@ -36,7 +36,8 @@ Keep the skill body focused on the steps to take. Keep durable rendering concept
      `connection()`: expect dynamic rendering unless the data is moved, cached, or handled on the client.
 
 3. Preserve static rendering when intended.
-   - In localized pages/layouts, keep `setRequestLocale` / `useStaticLocale(params)` before server `next-intl` APIs.
+   - Follow the central root-parameter locale contract in `next-intl-and-static-rendering.md`; do not restore the
+     removed per-page static-locale helpers.
    - Avoid `searchParams` in pages that should remain SSG.
    - Keep providers deep and thin.
 

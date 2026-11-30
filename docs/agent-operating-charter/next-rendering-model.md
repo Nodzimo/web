@@ -52,3 +52,22 @@
 - A build error like `TypeError: createContext is not a function` during page data collection usually means an RSC graph
   imported code that expects ordinary/client React. First inspect the importing route, UI-kit package entrypoint,
   third-party package boundary, and compiled `.next/server/chunks` before changing app architecture.
+
+## Error Boundaries
+
+Keep both boundaries: `[locale]/error.tsx` renders inside the localized layout; `global-error.tsx` replaces the failed
+root layout and must render its own `<html>` and `<body>` without relying on locale providers. They handle different
+failure scopes and must not be merged. The locale layout supplies the `ErrorPage` namespace specifically for the
+client-side localized boundary.
+
+The [Next error-file API](https://nextjs.org/docs/app/api-reference/file-conventions/error) supplies `error: unknown`
+and `retry: () => void`. Use the stable `retry` prop directly for the button; build success does not prove that a
+legacy `unstable_retry` callback exists at runtime. Exercise recovery after raising the test error when changing this
+boundary.
+
+`src/app/_lib/error-details.ts` performs shared, minimal narrowing for both boundaries. Arbitrary thrown values need
+not be `Error` instances, and `digest` must be checked before reading it as a string. Return no details for other values;
+render the generic fallback and retry anyway. This helper is an application choice for shared display, not a
+framework-mandated validation layer. Do not duplicate guards in each boundary or cast `unknown` back to the old error
+type. A production server error may have a sanitized message and an optional digest; do not rely on development stack
+content for recovery logic.

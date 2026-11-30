@@ -1,28 +1,38 @@
 # Biome Policy
 
-- Keep `biome.json` compact and explicit. Prefer Biome defaults unless the project intentionally needs a different
-  behavior.
-- Do not add explicit defaults such as `formatter.enabled`, `linter.enabled`, `assist.enabled`, or
-  `linter.rules.recommended` just for completeness.
-- Every setting in `biome.json` should document an actual project preference or compatibility need, not mirror generated
-  template noise.
-- Keep VCS integration enabled with Git ignore support. The project relies on `.gitignore` to keep generated and service
-  files such as `.next`, `node_modules`, build output, IDE metadata, generated declarations, and local package artifacts
-  out of Biome checks.
-- Keep the Next and React lint domains enabled because this is a Next/React application.
-- Keep JavaScript formatter preferences explicit: single quotes, no unnecessary semicolons, single JSX quotes, and
-  as-needed arrow parentheses.
-- Keep HTML formatter support enabled so checked HTML-like files follow the same project tooling path.
-- Keep JSON comments disabled. Project JSON files should be strict JSON, not JSONC.
-- Keep Tailwind CSS v4 parser support enabled through `css.parser.tailwindDirectives`.
-- Do not add a `suspicious.noUnknownAtRules` exception unless the current Biome version again reports Tailwind v4
-  directives such as `@theme` as false positives.
-- Keep Tailwind utility class sorting enabled through Biome's `nursery.useSortedClasses` rule.
-- Keep duplicate class removal enabled through `assist.actions.source.noDuplicateClasses`; duplicated utility classes
-  are copy/paste or merge noise and should be removed by Biome.
-- Keep attribute sorting enabled through `assist.actions.source.useSortedAttributes`.
-- Keep enum member sorting, interface member sorting, JSON object key sorting, and CSS property sorting enabled through
-  source assist actions. These rules make ordering machine-owned and keep the web app aligned with the sibling UI kit.
+## Configuration And Severity
+
+Enable applicable correctness, consistency, and best-practice rules at `error`, including useful nursery opt-ins.
+The linter should settle automatable style choices and reject mistakes that it cannot fix. Keep rules already enabled
+at the intended severity by defaults implicit; do not enable the entire nursery group. `biome.json` owns the selected
+rule set; do not maintain a second catalog of rule names, examples, severities, or native fixes here.
+
+Do not add rules for unused frameworks, TanStack integrations, or test environments.
+
+Keep the Next and React domains. Next-specific severity promotions and React Compiler diagnostics apply to the
+application without hand-maintained lists of page or component files. `useReactCompiler` checks compatibility; it does
+not enable compilation. Next's `reactCompiler` option remains the compilation owner. Rules for analytics scripts do
+not install Google Analytics or Yandex Metrica; those integrations require their own implementation decision.
+
+Keep each rule's native fix classification except the existing safe sorting policy. `useTailwindSortedClasses` has a
+native unsafe fix; the project deliberately marks it safe so ordinary safe-fix runs also maintain class order. Do not
+repeat native `fix` settings or assign a fix classification to a rule that has no fix.
+
+`bun run check:fix` applies safe fixes; `bun run check:fix-unsafe` also applies unsafe fixes. An error level does not
+change fix safety or create a fix where none exists. Lint errors fail `check:lint` and `project:verify`; `build` does not
+run lint, and these settings alone do not install a commit hook.
+
+Review fixes that change control flow, promise handling, or public contracts; a green fix run does not prove semantics.
+
+## Formatting And Assist
+
+- Preserve Git ignore integration so generated Next output, dependencies, and IDE artifacts stay outside checks.
+- Keep single JavaScript/JSX quotes and no unnecessary semicolons explicit. Arrow-parenthesis style uses the default;
+  do not restore an explicit formatter option for it.
+- Markdown and YAML participate in regular formatting. Keep `markdown.parser.frontmatter: true`: without it, backlog
+  YAML metadata can be rewritten as Markdown headings instead of preserved as metadata.
+- Keep HTML formatting enabled for project HTML files and JSON comments disabled.
+- Keep attribute, enum, interface, JSON-key, and CSS-property sorting and duplicate-class removal machine-owned.
 - Keep `assist.actions.source.useSortedPackageJson` enabled so the root manifest follows Biome's conventional semantic
   [package field order](https://biomejs.dev/assist/actions/use-sorted-package-json/). The generic `useSortedKeys` action
   must remain disabled only for `package.json` through the scoped override: the two actions request different root-key
@@ -31,10 +41,26 @@
   [Biome issue #10628](https://github.com/biomejs/biome/issues/10628); the same hang is reproduced in
   [Biome issue #10783](https://github.com/biomejs/biome/issues/10783). After changing either action or upgrading Biome,
   run the write check twice and confirm that the second pass is unchanged.
-- Keep `nursery.noUndeclaredClasses` and `nursery.noUnusedClasses` enabled here. Unlike the UI kit, this app owns its
-  CSS usage surface, so class graph checks can catch stale selectors and misspelled class names without fighting a
-  public library stylesheet contract.
-- Keep `style.noUnusedTemplateLiteral` enabled to catch unnecessary template literals.
-- Do not add `files.includes` globs that duplicate `.gitignore` unless Biome needs a narrower project-specific scope.
-- Biome does not format Markdown in this setup. Format Markdown files manually or with the editor, and avoid assuming
-  `bun run check:lint` validates Markdown formatting.
+
+## Tailwind Recognition
+
+`tailwind.stylesheet` points to `src/app/globals.css`, including its imported UI-kit theme. Keep the shared class-merge
+function vocabulary available to analysis and use Tailwind 4-aware `useTailwindSortedClasses`, not the old
+`useSortedClasses`. The current parser recognizes Tailwind directives without `css.parser.tailwindDirectives`; do not
+restore that redundant option or an unknown-at-rule exception without a reproduced need.
+
+Leave `noUndeclaredClasses` disabled. The app combines compiler-generated Tailwind utilities, imported package CSS,
+and generated font classes; Biome's CSS declaration graph is not the compiler's complete output. The rule produced
+false positives on valid classes, so owning the application CSS does not make it reliable here. Keep
+`noUnusedClasses` and the remaining Tailwind checks; do not disable the whole group or silence this with broad source
+exclusions. Reconsider declaration checking only when it understands this actual CSS pipeline.
+
+Use `clsx` to combine generated `next/font` classes with complete literal utility names. Tailwind static-class
+checking must not be weakened merely to accept template interpolation; composing complete classes does not require
+generating utility-name fragments.
+
+## Updates
+
+Run the local `biome:migrate` script after a Biome update and inspect the config/schema diff. Patch releases also need
+review of new rules and formatter behavior. Preserve stack-specific exclusions and intentional semantic contracts;
+maximum strictness does not mean enabling inapplicable frameworks or automatically changing accessibility behavior.
