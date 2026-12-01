@@ -32,6 +32,17 @@
 		"description": "“Embraced by Light”",
 		"title": "Sefo Nodzimo"
 	},
+	"Navigation": {
+		"breadcrumb": "Breadcrumb",
+		"home": "Home",
+		"projects": "Projects"
+	},
+	"NodzimoUiProject": {
+		"description": "A React component library with shared design tokens, built on Base UI and shadcn/ui.",
+		"sourceLink": "Source code",
+		"storybookLink": "Open Storybook",
+		"usage": "This site uses the library’s components and theme. Storybook shows how the components look and behave."
+	},
 	"NotFound": {
 		"description": "The page you are looking for does not exist",
 		"returnHomeLink": "Return home",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "A selection of my projects.",
-		"nodzimoUi": {
-			"description": "A React component library with shared design tokens, built on Base UI and shadcn/ui.",
-			"storybookLink": "Open Storybook"
-		},
-		"published": "Published",
-		"title": "Projects"
+		"projectLink": "View project",
+		"published": "Published"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i j k l m n o p q r s t u v w x y z",

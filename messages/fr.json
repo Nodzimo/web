@@ -32,6 +32,17 @@
 		"description": "« Enveloppé de lumière »",
 		"title": "Sefo Nodzimo"
 	},
+	"Navigation": {
+		"breadcrumb": "Fil d’Ariane",
+		"home": "Accueil",
+		"projects": "Projets"
+	},
+	"NodzimoUiProject": {
+		"description": "Une bibliothèque de composants React avec des tokens de design partagés, basée sur Base UI et shadcn/ui.",
+		"sourceLink": "Code source",
+		"storybookLink": "Ouvrir Storybook",
+		"usage": "Ce site utilise les composants et le thème de la bibliothèque. Storybook montre leur apparence et leur fonctionnement."
+	},
 	"NotFound": {
 		"description": "La page que vous recherchez n'existe pas",
 		"returnHomeLink": "Retourner à l'accueil",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "Une sélection de mes projets.",
-		"nodzimoUi": {
-			"description": "Une bibliothèque de composants React avec des tokens de design partagés, basée sur Base UI et shadcn/ui.",
-			"storybookLink": "Ouvrir Storybook"
-		},
-		"published": "Publié",
-		"title": "Projets"
+		"projectLink": "Voir le projet",
+		"published": "Publié"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i j k l m n o p q r s t u v w x y z à â ç é è ê ë î ï ô ù û ü ÿ",

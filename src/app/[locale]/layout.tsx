@@ -35,7 +35,7 @@ export default async function LocaleLayout({
 	const locale = await getLocale()
 	const intlLocale = new Intl.Locale(locale)
 	const direction = intlLocale.getTextInfo().direction ?? 'ltr'
-	const { ErrorPage, Metadata, ProjectsPage } = await getMessages()
+	const { ErrorPage, Metadata, Navigation } = await getMessages()
 	const clientMessages = { ErrorPage }
 	const { region } = intlLocale
 	console.debug(`[SN] Locale: ${locale}, Region: ${region}`)
@@ -55,7 +55,7 @@ export default async function LocaleLayout({
 					<AppSidebarProvider>
 						<AppSidebar
 							homeLabel={Metadata.title}
-							projectsLabel={ProjectsPage.title}
+							projectsLabel={Navigation.projects}
 						/>
 						<div className={'flex min-w-0 flex-1 flex-col'}>
 							<Header />

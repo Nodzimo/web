@@ -1,22 +1,27 @@
 import { SidebarTrigger } from '@nodzimo/ui/client'
 import { useTranslations } from 'next-intl'
+import { HeaderBreadcrumbs } from './header-breadcrumbs'
 import { LocaleSwitcher } from './locale-switcher'
 import { ThemeToggle } from './theme-toggle'
 
 export function Header() {
 	const t = useTranslations('Header')
+	const navigation = useTranslations('Navigation')
 
 	return (
 		<header
 			className={
-				'sticky top-0 z-10 flex items-center justify-between gap-2 bg-nui-card p-2'
+				'sticky top-0 z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 bg-nui-card p-2'
 			}
 		>
-			<div className={'flex min-w-0 items-center gap-2'}>
-				<SidebarTrigger className={'shrink-0'} />
-				<span className={'truncate'}>{t('header')}</span>
-			</div>
-			<div className={'flex shrink-0 gap-2'}>
+			<SidebarTrigger className={'col-start-1 row-start-1'} />
+			<HeaderBreadcrumbs
+				fallbackLabel={t('header')}
+				homeLabel={navigation('home')}
+				label={navigation('breadcrumb')}
+				projectsLabel={navigation('projects')}
+			/>
+			<div className={'col-start-3 row-start-1 flex gap-2'}>
 				<LocaleSwitcher />
 				<ThemeToggle />
 			</div>

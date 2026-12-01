@@ -32,6 +32,17 @@
 		"description": "«Abrazado por la luz»",
 		"title": "Sefo Nodzimo"
 	},
+	"Navigation": {
+		"breadcrumb": "Ruta de navegación",
+		"home": "Inicio",
+		"projects": "Proyectos"
+	},
+	"NodzimoUiProject": {
+		"description": "Una biblioteca de componentes de React con tokens de diseño compartidos, basada en Base UI y shadcn/ui.",
+		"sourceLink": "Código fuente",
+		"storybookLink": "Abrir Storybook",
+		"usage": "Este sitio usa los componentes y el tema de la biblioteca. Storybook muestra cómo se ven y cómo funcionan los componentes."
+	},
 	"NotFound": {
 		"description": "La página que buscas no existe",
 		"returnHomeLink": "Volver al inicio",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "Una selección de mis proyectos.",
-		"nodzimoUi": {
-			"description": "Una biblioteca de componentes de React con tokens de diseño compartidos, basada en Base UI y shadcn/ui.",
-			"storybookLink": "Abrir Storybook"
-		},
-		"published": "Publicado",
-		"title": "Proyectos"
+		"projectLink": "Ver proyecto",
+		"published": "Publicado"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i j k l m n ñ o p q r s t u v w x y z á é í ó ú ü",

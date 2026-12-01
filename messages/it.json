@@ -32,6 +32,17 @@
 		"description": "«Avvolto dalla luce»",
 		"title": "Sefo Nodzimo"
 	},
+	"Navigation": {
+		"breadcrumb": "Percorso di navigazione",
+		"home": "Home",
+		"projects": "Progetti"
+	},
+	"NodzimoUiProject": {
+		"description": "Una libreria di componenti React con token di design condivisi, basata su Base UI e shadcn/ui.",
+		"sourceLink": "Codice sorgente",
+		"storybookLink": "Apri Storybook",
+		"usage": "Questo sito usa i componenti e il tema della libreria. Storybook mostra l’aspetto e il comportamento dei componenti."
+	},
 	"NotFound": {
 		"description": "La pagina che stai cercando non esiste",
 		"returnHomeLink": "Torna alla home",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "Una selezione dei miei progetti.",
-		"nodzimoUi": {
-			"description": "Una libreria di componenti React con token di design condivisi, basata su Base UI e shadcn/ui.",
-			"storybookLink": "Apri Storybook"
-		},
-		"published": "Pubblicato",
-		"title": "Progetti"
+		"projectLink": "Vedi progetto",
+		"published": "Pubblicato"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i l m n o p q r s t u v z à è é ì ò ù",

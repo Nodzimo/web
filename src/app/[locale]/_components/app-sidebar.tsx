@@ -33,7 +33,11 @@ export function AppSidebar({ homeLabel, projectsLabel }: Props) {
 				<SidebarGroup>
 					<SidebarMenu>
 						{items.map(({ href, label }) => {
-							const isActive = pathname === href
+							const isCurrentPage = pathname === href
+
+							const isActive =
+								isCurrentPage ||
+								(href === '/projects' && pathname.startsWith('/projects/'))
 
 							return (
 								<SidebarMenuItem key={href}>
@@ -42,7 +46,7 @@ export function AppSidebar({ homeLabel, projectsLabel }: Props) {
 										isActive={isActive}
 										render={
 											<Link
-												aria-current={isActive ? 'page' : undefined}
+												aria-current={isCurrentPage ? 'page' : undefined}
 												href={href}
 												onNavigate={() => setOpenMobile(false)}
 											/>

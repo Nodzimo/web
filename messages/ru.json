@@ -32,6 +32,17 @@
 		"description": "«Объятый Светом»",
 		"title": "Сефо Нодзимо"
 	},
+	"Navigation": {
+		"breadcrumb": "Путь по сайту",
+		"home": "Главная",
+		"projects": "Проекты"
+	},
+	"NodzimoUiProject": {
+		"description": "Библиотека React-компонентов с общими дизайн-токенами на основе Base UI и shadcn/ui.",
+		"sourceLink": "Исходный код",
+		"storybookLink": "Открыть Storybook",
+		"usage": "Компоненты и тема этого сайта взяты из библиотеки. В Storybook можно посмотреть, как компоненты выглядят и работают."
+	},
 	"NotFound": {
 		"description": "Запрошенная страница не существует",
 		"returnHomeLink": "Вернуться на главную",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "Избранные проекты.",
-		"nodzimoUi": {
-			"description": "Библиотека React-компонентов с общими дизайн-токенами на основе Base UI и shadcn/ui.",
-			"storybookLink": "Открыть Storybook"
-		},
-		"published": "Опубликован",
-		"title": "Проекты"
+		"projectLink": "О проекте",
+		"published": "Опубликован"
 	},
 	"TestPage": {
 		"alphabetLowercase": "а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я",

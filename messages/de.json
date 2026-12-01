@@ -32,6 +32,17 @@
 		"description": "„Vom Licht umarmt“",
 		"title": "Sefo Nodzimo"
 	},
+	"Navigation": {
+		"breadcrumb": "Brotkrumennavigation",
+		"home": "Startseite",
+		"projects": "Projekte"
+	},
+	"NodzimoUiProject": {
+		"description": "Eine React-Komponentenbibliothek mit gemeinsamen Design-Tokens auf Basis von Base UI und shadcn/ui.",
+		"sourceLink": "Quellcode",
+		"storybookLink": "Storybook öffnen",
+		"usage": "Diese Website nutzt die Komponenten und das Theme der Bibliothek. In Storybook sieht man, wie die Komponenten aussehen und funktionieren."
+	},
 	"NotFound": {
 		"description": "Die gesuchte Seite existiert nicht",
 		"returnHomeLink": "Zur Startseite zurückkehren",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "Eine Auswahl meiner Projekte.",
-		"nodzimoUi": {
-			"description": "Eine React-Komponentenbibliothek mit gemeinsamen Design-Tokens auf Basis von Base UI und shadcn/ui.",
-			"storybookLink": "Storybook öffnen"
-		},
-		"published": "Veröffentlicht",
-		"title": "Projekte"
+		"projectLink": "Projekt ansehen",
+		"published": "Veröffentlicht"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i j k l m n o p q r s t u v w x y z ä ö ü ß",

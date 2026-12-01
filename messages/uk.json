@@ -32,6 +32,17 @@
 		"description": "«Огорнутий Світлом»",
 		"title": "Сефо Нодзімо"
 	},
+	"Navigation": {
+		"breadcrumb": "Шлях на сайті",
+		"home": "Головна",
+		"projects": "Проєкти"
+	},
+	"NodzimoUiProject": {
+		"description": "Бібліотека компонентів React зі спільними дизайн-токенами на основі Base UI та shadcn/ui.",
+		"sourceLink": "Вихідний код",
+		"storybookLink": "Відкрити Storybook",
+		"usage": "Цей сайт використовує компоненти й тему бібліотеки. У Storybook можна подивитися, як компоненти виглядають і працюють."
+	},
 	"NotFound": {
 		"description": "Сторінки, яку ви шукаєте, не існує",
 		"returnHomeLink": "Повернутися на головну",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "Вибрані проєкти.",
-		"nodzimoUi": {
-			"description": "Бібліотека компонентів React зі спільними дизайн-токенами на основі Base UI та shadcn/ui.",
-			"storybookLink": "Відкрити Storybook"
-		},
-		"published": "Опубліковано",
-		"title": "Проєкти"
+		"projectLink": "Про проєкт",
+		"published": "Опубліковано"
 	},
 	"TestPage": {
 		"alphabetLowercase": "а б в г ґ д е є ж з и і ї й к л м н о п р с т у ф х ц ч ш щ ь ю я",

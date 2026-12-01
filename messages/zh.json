@@ -32,6 +32,17 @@
 		"description": "“被光拥抱”",
 		"title": "塞福·诺兹莫"
 	},
+	"Navigation": {
+		"breadcrumb": "面包屑导航",
+		"home": "首页",
+		"projects": "项目"
+	},
+	"NodzimoUiProject": {
+		"description": "基于 Base UI 和 shadcn/ui 构建的 React 组件库，采用共享的设计令牌。",
+		"sourceLink": "源代码",
+		"storybookLink": "打开 Storybook",
+		"usage": "本站使用这套组件库的组件和主题。你可以在 Storybook 中查看组件的外观和交互效果。"
+	},
 	"NotFound": {
 		"description": "你要查找的页面不存在",
 		"returnHomeLink": "返回首页",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "个人项目精选。",
-		"nodzimoUi": {
-			"description": "基于 Base UI 和 shadcn/ui 构建的 React 组件库，采用共享的设计令牌。",
-			"storybookLink": "打开 Storybook"
-		},
-		"published": "已发布",
-		"title": "项目"
+		"projectLink": "查看项目",
+		"published": "已发布"
 	},
 	"TestPage": {
 		"alphabetLowercase": "的 一 是 不 了 在 人 有 和 国 中 大 为 上 个",

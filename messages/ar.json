@@ -32,6 +32,17 @@
 		"description": "«محاط بالنور»",
 		"title": "سيفو نودزيمو"
 	},
+	"Navigation": {
+		"breadcrumb": "مسار التنقل",
+		"home": "الرئيسية",
+		"projects": "المشاريع"
+	},
+	"NodzimoUiProject": {
+		"description": "مكتبة مكوّنات React تستخدم رموز تصميم مشتركة، ومبنية على Base UI وshadcn/ui.",
+		"sourceLink": "الشيفرة المصدرية",
+		"storybookLink": "افتح Storybook",
+		"usage": "يستخدم هذا الموقع مكوّنات المكتبة وسمتها. يمكنك مشاهدة شكل المكوّنات وطريقة عملها في Storybook."
+	},
 	"NotFound": {
 		"description": "الصفحة التي تبحث عنها غير موجودة",
 		"returnHomeLink": "العودة إلى الرئيسية",
@@ -39,12 +50,8 @@
 	},
 	"ProjectsPage": {
 		"description": "مختارات من مشاريعي.",
-		"nodzimoUi": {
-			"description": "مكتبة مكوّنات React تستخدم رموز تصميم مشتركة، ومبنية على Base UI وshadcn/ui.",
-			"storybookLink": "افتح Storybook"
-		},
-		"published": "منشور",
-		"title": "المشاريع"
+		"projectLink": "عرض المشروع",
+		"published": "منشور"
 	},
 	"TestPage": {
 		"alphabetLowercase": "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي",

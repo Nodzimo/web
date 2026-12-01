@@ -24,6 +24,7 @@ export const routing = defineRouting({
 		// external path can be used for all locales
 		'/': '/',
 		'/projects': '/projects',
+		'/projects/nodzimo-ui': '/projects/nodzimo-ui',
 		'/test': '/test',
 	},
 })

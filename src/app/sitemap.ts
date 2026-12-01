@@ -26,6 +26,11 @@ const SITEMAP_ROUTES = [
 	},
 	{
 		changeFrequency: 'weekly',
+		href: '/projects/nodzimo-ui',
+		priority: 0.6,
+	},
+	{
+		changeFrequency: 'weekly',
 		href: '/test',
 		priority: 0.1,
 	},
