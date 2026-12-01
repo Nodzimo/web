@@ -1,10 +1,10 @@
-import { SidebarProvider } from '@nodzimo/ui/client'
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { fontVariables } from '@/app/_lib/fonts'
 import { routing } from '@/i18n/routing'
 import { AppSidebar } from './_components/app-sidebar'
+import { AppSidebarProvider } from './_components/app-sidebar-provider'
 import { Footer } from './_components/footer'
 import { Header } from './_components/header'
 import { Main } from './_components/main'
@@ -52,14 +52,14 @@ export default async function LocaleLayout({
 		>
 			<body className={'flex min-h-full flex-col'}>
 				<Providers direction={direction} messages={clientMessages}>
-					<SidebarProvider cookieName={null}>
+					<AppSidebarProvider>
 						<AppSidebar homeLabel={Metadata.title} />
 						<div className={'flex min-w-0 flex-1 flex-col'}>
 							<Header />
 							<Main>{children}</Main>
 							<Footer />
 						</div>
-					</SidebarProvider>
+					</AppSidebarProvider>
 				</Providers>
 			</body>
 		</html>
