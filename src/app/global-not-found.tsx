@@ -1,7 +1,6 @@
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 import { fontVariables } from './_lib'
-import '@nodzimo/ui/styles.css'
 import './globals.css'
 
 export const metadata: Metadata = {

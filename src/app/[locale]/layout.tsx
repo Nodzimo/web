@@ -4,7 +4,6 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { fontVariables } from '@/app/_lib'
 import { routing } from '@/i18n'
 import { Footer, Header, Main, Providers } from './_components'
-import '@nodzimo/ui/styles.css'
 import '../globals.css'
 
 export async function generateMetadata(): Promise<Metadata> {
