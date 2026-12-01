@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import type { PropsWithChildren } from 'react'
 import { Link } from '@/i18n/navigation'
 import { LocaleSwitcher } from '../../_components/locale-switcher'
+import { ThemeToggle } from '../../_components/theme-toggle'
 
 export const metadata: Metadata = {
 	title: { default: 'Lega', template: '%s | Lega' },
@@ -21,7 +22,10 @@ export default function LegaLayout({ children }: PropsWithChildren) {
 					<Link href={'/'}>{navigation('home')}</Link>
 					<Link href={'/guide'}>{t('guide')}</Link>
 				</nav>
-				<LocaleSwitcher />
+				<div className={'flex gap-2'}>
+					<LocaleSwitcher />
+					<ThemeToggle />
+				</div>
 			</header>
 			<main className={'px-4 py-8'}>{children}</main>
 		</>

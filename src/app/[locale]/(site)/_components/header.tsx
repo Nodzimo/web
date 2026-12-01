@@ -1,8 +1,8 @@
 import { SidebarTrigger } from '@nodzimo/ui/client'
 import { useTranslations } from 'next-intl'
 import { LocaleSwitcher } from '../../_components/locale-switcher'
+import { ThemeToggle } from '../../_components/theme-toggle'
 import { HeaderBreadcrumbs } from './header-breadcrumbs'
-import { ThemeToggle } from './theme-toggle'
 
 export function Header() {
 	const t = useTranslations('Header')
