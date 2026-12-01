@@ -13,3 +13,19 @@
   gives interactive Base UI components the matching context.
 - Keep `Providers` thin. Pass only messages needed by client-owned translations, currently `ErrorPage`, to
   `NextIntlClientProvider`; keep ordinary translated UI server-owned.
+
+## Sidebar
+
+`AppSidebarProvider` shares the UI kit's sidebar state with the trigger in the sticky header. The sidebar and the
+header/main/footer column are siblings. The layout passes server-rendered children through the client provider,
+so page content can remain server-owned.
+
+The UI kit writes `sidebar_state` when the desktop sidebar changes. Web restores it in the browser through
+`useSyncExternalStore`. The static HTML and hydration start with the sidebar expanded. The browser snapshot applies a
+saved collapsed state after hydration, so the column can move on reload. The cookie seeds the initial state without a
+live subscription. After a toggle, React state takes precedence. Reading the cookie in the shared server layout would
+make the localized routes render on request under the current [rendering model](next-rendering-model.md).
+
+The mobile Sheet starts closed and closes on sidebar link navigation. Its visibility is independent of the desktop
+preference. `AppSidebar` maps the resolved text direction to the physical panel edge and passes `dir` to Sidebar so its
+portaled mobile Sheet receives the same direction.
