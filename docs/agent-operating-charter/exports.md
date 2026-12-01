@@ -4,5 +4,8 @@
   `loading.tsx`, `not-found.tsx`, `error.tsx`, `template.tsx`, and config entry points.
 - Use named exports for ordinary components, utilities, constants, and route-local helpers.
 - Prefer `export function ComponentName()` for normal React components.
-- Barrel files should re-export named symbols, e.g. `export { Header } from './header'`.
+- Import application code directly from the module that defines it. Avoid barrel modules, including route-local
+  `index.ts` files that only re-export other modules. Direct imports keep dependencies visible across Proxy, server,
+  and client graphs.
+- Import third-party packages through their public entrypoints.
 - Detailed export style conventions live in [Code Style Conventions](code-style-conventions.md).

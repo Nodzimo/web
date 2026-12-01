@@ -17,9 +17,14 @@ helpers, and metadata-translation wrapper belonged to the legacy setup; do not r
 Root getters are server-only and are not available in Route Handlers or Server Actions. Outside the localized route
 context, provide an explicit supported locale to next-intl APIs instead of assuming a root parameter exists.
 
-`proxy.ts` imports `./i18n/routing` directly. The public i18n barrel also exports navigation, which reaches server
-translation and root-parameter code; importing that barrel into Proxy broke its build. Keep the direct import and its
-narrow IDE suppression rather than accepting a shorter barrel import. `request.ts` remains outside the barrel.
+`src/i18n/routing.ts` owns routing configuration, `src/i18n/navigation.ts` owns locale-aware navigation, and
+`src/i18n/request.ts` is the next-intl request configuration. Import routing and navigation from their owning modules.
+Keep Proxy on the direct `./i18n/routing` import. Importing routing through a barrel that also re-exported navigation
+pulled server translation and root-parameter code into the Proxy build and broke it.
+
+Return the named `formats` table from `getRequestConfig` and use its type in `AppConfig.Formats`. Returning the table
+registers the formats at runtime. The server-rendered `NextIntlClientProvider` inherits them. See
+[next-intl formats](https://next-intl.dev/docs/usage/configuration#formats).
 
 ## Metadata And Client Messages
 

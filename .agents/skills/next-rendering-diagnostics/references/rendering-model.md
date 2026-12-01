@@ -196,7 +196,7 @@ failures:
 
 1. Reproduce with `bun run build`.
 2. Identify the route named in the build error.
-3. Inspect the route's imports and route-local barrels.
+3. Trace the route's direct imports and their transitive dependencies.
 4. Check whether imports come from `@nodzimo/ui` vs `@nodzimo/ui/client`.
 5. Inspect third-party package boundaries. A package that uses context/hooks may need a local Client Component wrapper
    or a different import entrypoint.

@@ -56,14 +56,13 @@
 ## Error Boundaries
 
 Keep both boundaries: `[locale]/error.tsx` renders inside the localized layout; `global-error.tsx` replaces the failed
-root layout and must render its own `<html>` and `<body>` without relying on locale providers. They handle different
-failure scopes and must not be merged. The locale layout supplies the `ErrorPage` namespace specifically for the
-client-side localized boundary.
+root layout. It uses the [standalone document setup](layouts-and-shell.md) and its own fallback text. The locale layout
+supplies the `ErrorPage` namespace for the localized client boundary.
 
 The [Next error-file API](https://nextjs.org/docs/app/api-reference/file-conventions/error) supplies `error: unknown`
 and `retry: () => void`. Use the stable `retry` prop directly for the button; build success does not prove that a
-legacy `unstable_retry` callback exists at runtime. Exercise recovery after raising the test error when changing this
-boundary.
+legacy `unstable_retry` callback exists at runtime. Check localized recovery through `/test`. When changing the global
+boundary, verify a root-layout failure in a production build and check that the standalone fallback loads its CSS.
 
 `src/app/_lib/error-details.ts` performs shared, minimal narrowing for both boundaries. Arbitrary thrown values need
 not be `Error` instances, and `digest` must be checked before reading it as a string. Return no details for other values;
