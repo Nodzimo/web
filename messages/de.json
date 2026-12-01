@@ -14,6 +14,7 @@
 	},
 	"IndexPage": {
 		"description": "Es beginnt ganz klein,\nScheint kaum etwas zu sein,\nNur ein Keim, ein Staubkorn, ein Samen.\n\nDoch der Samen ist gesät,\nUnd ehe man sich versieht,\nIst er schon gewachsen.",
+		"projectsLink": "Projekte entdecken",
 		"testPageLink": "Testseite",
 		"title": "Hallo, Welt!"
 	},
@@ -35,6 +36,15 @@
 		"description": "Die gesuchte Seite existiert nicht",
 		"returnHomeLink": "Zur Startseite zurückkehren",
 		"title": "404 - Seite nicht gefunden"
+	},
+	"ProjectsPage": {
+		"description": "Eine Auswahl meiner Projekte.",
+		"nodzimoUi": {
+			"description": "Eine React-Komponentenbibliothek mit gemeinsamen Design-Tokens auf Basis von Base UI und shadcn/ui.",
+			"storybookLink": "Storybook öffnen"
+		},
+		"published": "Veröffentlicht",
+		"title": "Projekte"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i j k l m n o p q r s t u v w x y z ä ö ü ß",

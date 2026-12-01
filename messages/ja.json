@@ -14,6 +14,7 @@
 	},
 	"IndexPage": {
 		"description": "すべては小さく始まる。\nほとんど何でもないように、\n芽のように、粒のように、種のように。\n\nけれど種はまかれた。\n気づけばそれは、もう育ちはじめている。",
+		"projectsLink": "プロジェクトを見る",
 		"testPageLink": "テストページ",
 		"title": "こんにちは、世界！"
 	},
@@ -35,6 +36,15 @@
 		"description": "お探しのページは存在しません",
 		"returnHomeLink": "ホームに戻る",
 		"title": "404 - ページが見つかりません"
+	},
+	"ProjectsPage": {
+		"description": "個人プロジェクトの紹介。",
+		"nodzimoUi": {
+			"description": "Base UI と shadcn/ui をベースに、共通のデザイントークンを採用した React コンポーネントライブラリです。",
+			"storybookLink": "Storybook を開く"
+		},
+		"published": "公開済み",
+		"title": "プロジェクト"
 	},
 	"TestPage": {
 		"alphabetLowercase": "あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や ゆ よ ら り る れ ろ わ を ん",

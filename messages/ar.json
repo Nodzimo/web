@@ -14,6 +14,7 @@
 	},
 	"IndexPage": {
 		"description": "يبدأ الأمر صغيرًا جدًا،\nكأنه لا شيء تقريبًا،\nمجرد بذرة، مجرد ذرة، مجرد حبة.\n\nلكن البذرة قد زُرعت،\nوقبل أن تشعر، تراها قد كبرت.",
+		"projectsLink": "استكشف المشاريع",
 		"testPageLink": "صفحة الاختبار",
 		"title": "مرحبًا بالعالم!"
 	},
@@ -35,6 +36,15 @@
 		"description": "الصفحة التي تبحث عنها غير موجودة",
 		"returnHomeLink": "العودة إلى الرئيسية",
 		"title": "404 - الصفحة غير موجودة"
+	},
+	"ProjectsPage": {
+		"description": "مختارات من مشاريعي.",
+		"nodzimoUi": {
+			"description": "مكتبة مكوّنات React تستخدم رموز تصميم مشتركة، ومبنية على Base UI وshadcn/ui.",
+			"storybookLink": "افتح Storybook"
+		},
+		"published": "منشور",
+		"title": "المشاريع"
 	},
 	"TestPage": {
 		"alphabetLowercase": "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي",

@@ -14,29 +14,45 @@ import { Link, usePathname } from '@/i18n/navigation'
 
 type Props = {
 	homeLabel: string
+	projectsLabel: string
 }
 
-export function AppSidebar({ homeLabel }: Props) {
+export function AppSidebar({ homeLabel, projectsLabel }: Props) {
 	const direction = useDirection()
 	const { setOpenMobile } = useSidebar()
-	const isHome = usePathname() === '/'
+	const pathname = usePathname()
+
+	const items = [
+		{ href: '/', label: homeLabel },
+		{ href: '/projects', label: projectsLabel },
+	] as const
 
 	return (
 		<Sidebar dir={direction} side={direction === 'rtl' ? 'right' : 'left'}>
 			<SidebarContent>
 				<SidebarGroup>
 					<SidebarMenu>
-						<SidebarMenuItem>
-							<SidebarMenuButton
-								className={'no-underline'}
-								isActive={isHome}
-								render={
-									<Link href={'/'} onNavigate={() => setOpenMobile(false)} />
-								}
-							>
-								<span>{homeLabel}</span>
-							</SidebarMenuButton>
-						</SidebarMenuItem>
+						{items.map(({ href, label }) => {
+							const isActive = pathname === href
+
+							return (
+								<SidebarMenuItem key={href}>
+									<SidebarMenuButton
+										className={'no-underline'}
+										isActive={isActive}
+										render={
+											<Link
+												aria-current={isActive ? 'page' : undefined}
+												href={href}
+												onNavigate={() => setOpenMobile(false)}
+											/>
+										}
+									>
+										<span>{label}</span>
+									</SidebarMenuButton>
+								</SidebarMenuItem>
+							)
+						})}
 					</SidebarMenu>
 				</SidebarGroup>
 			</SidebarContent>

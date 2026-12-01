@@ -21,6 +21,11 @@ const SITEMAP_ROUTES = [
 	},
 	{
 		changeFrequency: 'weekly',
+		href: '/projects',
+		priority: 0.8,
+	},
+	{
+		changeFrequency: 'weekly',
 		href: '/test',
 		priority: 0.1,
 	},

@@ -14,6 +14,7 @@
 	},
 	"IndexPage": {
 		"description": "Tutto comincia in piccolo,\nSembra quasi nulla,\nSolo un germoglio, un granello, un seme.\n\nMa il seme è stato piantato,\nE prima ancora di accorgertene,\nÈ già cresciuto.",
+		"projectsLink": "Scopri i progetti",
 		"testPageLink": "Pagina di test",
 		"title": "Ciao, mondo!"
 	},
@@ -35,6 +36,15 @@
 		"description": "La pagina che stai cercando non esiste",
 		"returnHomeLink": "Torna alla home",
 		"title": "404 - Pagina non trovata"
+	},
+	"ProjectsPage": {
+		"description": "Una selezione dei miei progetti.",
+		"nodzimoUi": {
+			"description": "Una libreria di componenti React con token di design condivisi, basata su Base UI e shadcn/ui.",
+			"storybookLink": "Apri Storybook"
+		},
+		"published": "Pubblicato",
+		"title": "Progetti"
 	},
 	"TestPage": {
 		"alphabetLowercase": "a b c d e f g h i l m n o p q r s t u v z à è é ì ò ù",
