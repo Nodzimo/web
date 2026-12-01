@@ -1,7 +1,8 @@
 'use client' // Error boundaries must be Client Components
 
 import clsx from 'clsx'
-import { fontVariables, getErrorDetails } from './_lib'
+import { getErrorDetails } from './_lib/error-details'
+import { fontVariables } from './_lib/fonts'
 
 type Props = {
 	error: unknown

@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import type { Metadata } from 'next'
-import { fontVariables } from './_lib'
+import { fontVariables } from './_lib/fonts'
 import './globals.css'
 
 export const metadata: Metadata = {

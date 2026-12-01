@@ -14,7 +14,7 @@ import {
 import { useParams } from 'next/navigation'
 import type { Locale } from 'next-intl'
 import { Fragment, type ReactElement, useTransition } from 'react'
-import { usePathname, useRouter } from '@/i18n'
+import { usePathname, useRouter } from '@/i18n/navigation'
 
 type LocaleSwitcherOption = SelectOption<Locale> & {
 	icon: ReactElement

@@ -1,9 +1,12 @@
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
-import { fontVariables } from '@/app/_lib'
-import { routing } from '@/i18n'
-import { Footer, Header, Main, Providers } from './_components'
+import { fontVariables } from '@/app/_lib/fonts'
+import { routing } from '@/i18n/routing'
+import { Footer } from './_components/footer'
+import { Header } from './_components/header'
+import { Main } from './_components/main'
+import { Providers } from './_components/providers'
 import '../globals.css'
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import type { Locale } from 'next-intl'
-import { getPathname, routing } from '@/i18n'
+import { getPathname } from '@/i18n/navigation'
+import { routing } from '@/i18n/routing'
 
 const HOST = 'https://nodzimo.com'
 

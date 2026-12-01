@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
-import { getErrorDetails } from '@/app/_lib'
+import { getErrorDetails } from '@/app/_lib/error-details'
 
 type Props = {
 	error: unknown
