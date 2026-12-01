@@ -22,6 +22,9 @@
 - Watch the build route table. Expected healthy output for current localized routes is static/SSG, not `ƒ Dynamic`,
   except middleware/proxy.
 
+- For [Tailwind input](styling.md#tailwind-and-global-css) changes, inspect the CSS served by the production build.
+  Confirm one Preflight and check representative app and NUI utilities for duplicates. Verify responsive rules at
+  their breakpoint and compare stylesheet references on localized pages and the standalone 404 with the baseline.
 - For i18n or fallback changes, inspect initial production HTML, status, title, language/direction, styles, and the
   expected shell on a normal route, a localized 404, and an unmatched route. A successful route table or hydrated
   browser view alone cannot detect an empty server-rendered error document.

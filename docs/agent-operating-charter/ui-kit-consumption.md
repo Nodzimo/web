@@ -2,9 +2,7 @@
 
 - `@nodzimo/ui` is published to npm and consumed from the registry for the normal app baseline and production
   deploys.
-- Keep `@nodzimo/ui` in `dependencies`, not `devDependencies`, because app code imports its runtime components
-  and
-  compiled stylesheet.
+- Keep `@nodzimo/ui` in `dependencies` because Web uses its runtime components and public Tailwind input.
 - Pin `@nodzimo/ui` to the intended published version in `package.json` for reproducible app installs. Update it
   intentionally with `bun add @nodzimo/ui@<version>` or `bun update @nodzimo/ui` when refreshing the
   installed
@@ -34,16 +32,7 @@
 - Do not add `transpilePackages: ['@nodzimo/ui']` by default. Add it only for a reproduced package-transpilation
   problem, document the exact error it fixes, and verify that removing it still fails.
 - Keep `reactCompiler: true` enabled in this app; the UI kit also uses React Compiler for its client entry.
-- Import UI kit exports only from public entrypoints:
-  - `@nodzimo/ui` for RSC-safe/core exports.
-  - `@nodzimo/ui/client` for client-boundary exports.
-  - `@nodzimo/ui/styles.css` for the compiled global stylesheet.
-  - `@nodzimo/ui/theme.css` for Tailwind compiler theme mappings in Tailwind consumers.
-- Keep the two CSS entrypoints separate. `styles.css` is browser-ready runtime CSS containing components, raw
-  `--nui-*` token values, animations, and opt-in foundation classes. `theme.css` is compiler input that teaches the
-  app's Tailwind build to generate consumer-authored utilities such as `bg-nui-card`, `ring-nui-ring`, variants, and
-  opacity forms; it is not a replacement runtime stylesheet.
-- Do not import from `@nodzimo/ui/src`, `@nodzimo/ui/dist`, or other deep internal paths.
-- If UI kit imports fail, first verify the installed package in `node_modules/@nodzimo/ui` contains the expected
-  built files and package `exports` entries for `"."`, `"./client"`, `"./styles.css"`, and `"./theme.css"` before
-  changing app architecture.
+- Use public package exports. `@nodzimo/ui` provides RSC-safe components and `@nodzimo/ui/client` provides client
+  components. Web's CSS entrypoint is documented in [Styling](styling.md#tailwind-and-global-css).
+- If an import fails, check the installed package's `exports` map and verify that the target file exists. Import the
+  public alias so the package owns resolution of its internal paths.

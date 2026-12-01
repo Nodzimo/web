@@ -14,8 +14,8 @@
   agreement, especially for critical/high findings or confirmed runtime exposure that cannot wait for upstream fixes.
 - For framework/tooling updates, check app code and project tooling even when the package has few direct imports:
   `src`, `scripts`, config files, `messages`, `.codex`, and `.idea` only when relevant.
-- For `@nodzimo/ui`, review public package usage only: `.`, `./client`, and `./styles.css`. Do not deep-import
-  internals from `src`, `dist`, or other package-private paths.
+- For `@nodzimo/ui`, review the package exports Web uses, including its Tailwind compiler input. See
+  [UI Kit Consumption](ui-kit-consumption.md).
 - Check official upgrade commands and codemods before planning manual framework migrations. Review their output;
   a successful package installation alone does not establish migration completeness. If an official runner fails,
   diagnose the runner separately rather than changing package managers or assuming the application migration is invalid.

@@ -33,15 +33,14 @@
 }
 ```
 
-- The locale root layout and standalone global 404 each import the shared stylesheets as independent document
-  entrypoints. Keep one `globals.css` Tailwind input; do not create a separate 404 stylesheet. See
-  [Layouts And Shell](layouts-and-shell.md).
-- Import the UI kit compiled stylesheet before this app's `./globals.css` so app-level globals, CSS variables, and
-  overrides have the final cascade position.
-- In `globals.css`, import `tailwindcss` first and `@nodzimo/ui/theme.css` immediately afterward, before app-owned
-  `@theme` and layer rules. The package theme entrypoint gives this app's Tailwind compiler the complete `nui-*`
-  utility namespace; compiled `@nodzimo/ui/styles.css` alone cannot generate consumer-only classes or provide their
-  autocomplete.
+## Tailwind And Global CSS
+
+- `src/app/globals.css` is the shared Tailwind input. Import `tailwindcss` first, then `@nodzimo/ui/tailwind.css`,
+  followed by app-owned `@theme` and layer rules. `@tailwindcss/postcss` compiles the input for Next/Turbopack.
+- Web owns Preflight. The package input supplies NUI theme mappings, runtime tokens, foundation styles, and source
+  registration for its built components. Use this single input so Tailwind orders app and library utilities together.
+  Loading ready-built `@nodzimo/ui/styles.css` alongside it can let a duplicate base utility override a responsive
+  rule. The package input already includes the mappings from `@nodzimo/ui/theme.css`.
 - Put global element defaults, such as `body` styles, inside `@layer base` so Tailwind utility classes can override them
   without `!important`.
 - Keep the localized `<html>` element as the opt-in NUI foundation scope with `nui-surface`, `nui-boundaries`,
