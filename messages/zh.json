@@ -18,6 +18,9 @@
 		"testPageLink": "测试页面",
 		"title": "你好，世界！"
 	},
+	"Lega": {
+		"guide": "指南"
+	},
 	"LocaleSwitcher": {
 		"groups": {
 			"eastAsian": "东亚",

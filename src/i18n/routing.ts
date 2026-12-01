@@ -23,6 +23,7 @@ export const routing = defineRouting({
 		// If all locales use the same pathname, a single
 		// external path can be used for all locales
 		'/': '/',
+		'/guide': '/guide',
 		'/projects': '/projects',
 		'/projects/nodzimo-ui': '/projects/nodzimo-ui',
 		'/test': '/test',

@@ -1,7 +1,7 @@
 import { SidebarTrigger } from '@nodzimo/ui/client'
 import { useTranslations } from 'next-intl'
+import { LocaleSwitcher } from '../../_components/locale-switcher'
 import { HeaderBreadcrumbs } from './header-breadcrumbs'
-import { LocaleSwitcher } from './locale-switcher'
 import { ThemeToggle } from './theme-toggle'
 
 export function Header() {

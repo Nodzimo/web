@@ -18,6 +18,9 @@
 		"testPageLink": "Página de prueba",
 		"title": "¡Hola, mundo!"
 	},
+	"Lega": {
+		"guide": "Guía"
+	},
 	"LocaleSwitcher": {
 		"groups": {
 			"eastAsian": "Asia oriental",

@@ -18,6 +18,9 @@
 		"testPageLink": "Тестова сторінка",
 		"title": "Привіт, Світе!"
 	},
+	"Lega": {
+		"guide": "Посібник"
+	},
 	"LocaleSwitcher": {
 		"groups": {
 			"eastAsian": "Східноазійські",
