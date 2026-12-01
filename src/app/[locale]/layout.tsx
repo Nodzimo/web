@@ -31,9 +31,11 @@ export default async function LocaleLayout({
 	children,
 }: LayoutProps<'/[locale]'>) {
 	const locale = await getLocale()
+	const intlLocale = new Intl.Locale(locale)
+	const direction = intlLocale.getTextInfo().direction ?? 'ltr'
 	const { ErrorPage } = await getMessages()
 	const clientMessages = { ErrorPage }
-	const { region } = new Intl.Locale(locale)
+	const { region } = intlLocale
 	console.debug(`[SN] Locale: ${locale}, Region: ${region}`)
 
 	return (
@@ -42,12 +44,12 @@ export default async function LocaleLayout({
 				fontVariables,
 				'nui-interactive nui-surface nui-boundaries nui-links h-full antialiased',
 			)}
-			dir={locale === 'ar' ? 'rtl' : 'ltr'}
+			dir={direction}
 			lang={locale}
 			suppressHydrationWarning
 		>
 			<body className={'flex min-h-full flex-col'}>
-				<Providers messages={clientMessages}>
+				<Providers direction={direction} messages={clientMessages}>
 					<Header />
 					<Main>{children}</Main>
 					<Footer />

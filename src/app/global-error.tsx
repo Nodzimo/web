@@ -3,6 +3,7 @@
 import clsx from 'clsx'
 import { getErrorDetails } from './_lib/error-details'
 import { fontVariables } from './_lib/fonts'
+import './globals.css'
 
 type Props = {
 	error: unknown
