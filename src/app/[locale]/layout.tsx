@@ -1,8 +1,10 @@
+import { SidebarProvider } from '@nodzimo/ui/client'
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { fontVariables } from '@/app/_lib/fonts'
 import { routing } from '@/i18n/routing'
+import { AppSidebar } from './_components/app-sidebar'
 import { Footer } from './_components/footer'
 import { Header } from './_components/header'
 import { Main } from './_components/main'
@@ -33,7 +35,7 @@ export default async function LocaleLayout({
 	const locale = await getLocale()
 	const intlLocale = new Intl.Locale(locale)
 	const direction = intlLocale.getTextInfo().direction ?? 'ltr'
-	const { ErrorPage } = await getMessages()
+	const { ErrorPage, Metadata } = await getMessages()
 	const clientMessages = { ErrorPage }
 	const { region } = intlLocale
 	console.debug(`[SN] Locale: ${locale}, Region: ${region}`)
@@ -50,9 +52,14 @@ export default async function LocaleLayout({
 		>
 			<body className={'flex min-h-full flex-col'}>
 				<Providers direction={direction} messages={clientMessages}>
-					<Header />
-					<Main>{children}</Main>
-					<Footer />
+					<SidebarProvider cookieName={null}>
+						<AppSidebar homeLabel={Metadata.title} />
+						<div className={'flex min-w-0 flex-1 flex-col'}>
+							<Header />
+							<Main>{children}</Main>
+							<Footer />
+						</div>
+					</SidebarProvider>
 				</Providers>
 			</body>
 		</html>
