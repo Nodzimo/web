@@ -55,7 +55,7 @@
 
 ## Error Boundaries
 
-Keep both boundaries: `[locale]/error.tsx` renders inside the localized layout; `global-error.tsx` replaces the failed
+Keep both boundaries. `[locale]/(site)/error.tsx` renders inside the site shell. `global-error.tsx` replaces the failed
 root layout. It uses the [standalone document setup](layouts-and-shell.md) and its own fallback text. The locale layout
 supplies the `ErrorPage` namespace for the localized client boundary.
 

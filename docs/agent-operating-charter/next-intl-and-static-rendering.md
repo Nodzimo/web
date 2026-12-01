@@ -40,7 +40,7 @@ registers the formats at runtime. The server-rendered `NextIntlClientProvider` i
 
 ## Not-Found Boundaries
 
-- `src/app/[locale]/not-found.tsx` remains a translated fallback inside the locale shell. The static `[...rest]` page
+- `src/app/[locale]/(site)/not-found.tsx` is a translated fallback inside the site shell. The static `[...rest]` page
   calls `notFound()` for unknown localized paths. Do not replace this boundary with a global-only 404.
 - `src/app/global-not-found.tsx` handles unmatched routes outside that shell. Keep `experimental.globalNotFound: true`:
   this is the documented opt-in for a global fallback with a dynamic root layout. A bundler accepting the file without
@@ -57,7 +57,7 @@ registers the formats at runtime. The server-rendered `NextIntlClientProvider` i
 
 ## Locale Switcher Boundary
 
-- Treat `src/app/[locale]/_components/locale-switcher.tsx` and `locale-switcher-select.tsx` as the reference
+- Treat `src/app/[locale]/(site)/_components/locale-switcher.tsx` and `locale-switcher-select.tsx` as the reference
   server/client split for localized interactive controls. The Server Component owns translations and prepared product
   data; the Client Component owns navigation, transitions, and the interactive Select.
 - Import RSC-safe flag icons from `@nodzimo/ui` in the Server Component, instantiate them there, and store each prepared

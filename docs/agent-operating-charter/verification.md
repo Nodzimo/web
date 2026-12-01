@@ -14,7 +14,7 @@
   regenerating the SVG dependency graph; it requires Graphviz `dot` to be available on `PATH`.
 - Dependency Cruiser `no-orphans` may need narrow exceptions for Next.js file-convention modules that are consumed by
   the framework instead of direct imports. Keep these exceptions specific and add them only as warnings appear; the
-  current exception for `src/app/[locale]/loading.tsx` is intentional.
+  current exception for `src/app/[locale]/(site)/loading.tsx` is intentional.
 - `i18n-check --unused` can report false positives for translation keys used through Server Component wrappers. Treat missing, invalid, and undefined keys as hard failures; review unused-key findings before removing
   translations.
 - Use `bun run build` when changes affect routing, rendering mode, i18n, metadata, fonts, providers, or App Router

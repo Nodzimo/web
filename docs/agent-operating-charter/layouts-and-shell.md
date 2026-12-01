@@ -1,8 +1,10 @@
 # Layouts And Shell
 
-- `src/app/[locale]/layout.tsx` is the root layout and owns `<html>`, `<body>`, document language/direction, and the
-  localized shell. There is no pass-through `src/app/layout.tsx`; see the [root-parameter contract](next-intl-and-static-rendering.md#central-locale-resolution).
-- Keep providers, header/footer/main shell components, and font setup small and route-owned.
+- `src/app/[locale]/layout.tsx` owns `<html>`, `<body>`, document language and direction, shared providers, and static
+  locale parameters. There is no pass-through `src/app/layout.tsx`. See the
+  [root-parameter contract](next-intl-and-static-rendering.md#central-locale-resolution).
+- `src/app/[locale]/(site)/layout.tsx` owns the Nodzimo shell and site metadata. The route group lets sibling branches
+  use the same document without inheriting the site's header, sidebar, and footer. The group name is omitted from URLs.
 - Keep shared `next/font` setup in `src/app/_lib/fonts.ts`. Export font variables/classes only, without unrelated
   document classes. Both the localized layout and standalone fallbacks reuse it.
 - `global-not-found.tsx` bypasses layouts and `global-error.tsx` replaces a failed root layout. Each owns a complete
