@@ -37,7 +37,10 @@
 		},
 		"rules": {
 			"correctness": {
-				"noNextAsyncClientComponent": "error"
+				"noNextAsyncClientComponent": "error",
+				"noUnusedImports": "error",
+				"noUnusedPrivateClassMembers": "error",
+				"noUnusedVariables": "error"
 			},
 			"nursery": {
 				"noArrayDelete": "error",

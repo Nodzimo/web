@@ -9,6 +9,9 @@ rule set; do not maintain a second catalog of rule names, examples, severities, 
 
 Do not add rules for unused frameworks, TanStack integrations, or test environments.
 
+Biome reports unused imports, local declarations, and private class members as errors during `check:lint`. Keep
+`noUnusedLocals` out of `tsconfig.json` because TypeScript also checks framework-generated route validators.
+
 Keep the Next and React domains. Next-specific severity promotions and React Compiler diagnostics apply to the
 application without hand-maintained lists of page or component files. `useReactCompiler` checks compatibility; it does
 not enable compilation. Next's `reactCompiler` option remains the compilation owner. Rules for analytics scripts do
