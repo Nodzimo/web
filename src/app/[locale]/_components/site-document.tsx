@@ -1,17 +1,15 @@
 import clsx from 'clsx'
 import { getLocale, getMessages } from 'next-intl/server'
+import type { PropsWithChildren } from 'react'
 import { fontVariables } from '@/app/_lib/fonts'
 import { routing } from '@/i18n/routing'
-import { Providers } from './_components/providers'
-import '../globals.css'
+import { Providers } from './providers'
 
-export function generateStaticParams() {
+export function getLocaleStaticParams() {
 	return routing.locales.map((locale) => ({ locale }))
 }
 
-export default async function LocaleLayout({
-	children,
-}: LayoutProps<'/[locale]'>) {
+export async function SiteDocument({ children }: PropsWithChildren) {
 	const locale = await getLocale()
 	const intlLocale = new Intl.Locale(locale)
 	const direction = intlLocale.getTextInfo().direction ?? 'ltr'
