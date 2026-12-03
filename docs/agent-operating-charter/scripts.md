@@ -26,7 +26,7 @@
 ## Check Scripts
 
 - `bun run type:gen` generates Next route types.
-- `bun run type:check` generates route types and runs TypeScript with `tsc --noEmit`.
+- `bun run type:check` generates route types and runs `tsc` with `noEmit` set in `tsconfig.json`.
 - `bun run check:lint` runs Biome checks.
 - `bun run check:deps` runs Dependency Cruiser against `src`.
 - `bun run check:deps-graph` generates `dependency-graph.svg` from Dependency Cruiser output and requires Graphviz

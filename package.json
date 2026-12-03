@@ -91,7 +91,7 @@
 		"start": "next start",
 		"start:cpu-prof": "bun run start --port 3400 --experimental-cpu-prof",
 		"start:preview": "bun run build && bun run start --port 3300",
-		"type:check": "bun run type:gen && tsc --noEmit",
+		"type:check": "bun run type:gen && tsc",
 		"type:gen": "next typegen",
 		"ui-kit:add": "bun install ../ui/ui.tgz",
 		"ui-kit:link": "bun link @nodzimo/ui",
