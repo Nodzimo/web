@@ -5,17 +5,20 @@ import { routing } from './i18n/routing'
 
 const handleLocaleRouting = createMiddleware(routing)
 
+const projectSitesByHost = new Map([['lega.localhost', 'lega']])
+
 export function proxy(request: NextRequest) {
 	const [, firstSegment, secondSegment] = request.nextUrl.pathname.split('/')
 
-	if (firstSegment === 'project-sites' || secondSegment === 'project-sites') {
+	if (firstSegment === 'sites' || secondSegment === 'sites') {
 		return new NextResponse(null, { status: 404 })
 	}
 
 	const response = handleLocaleRouting(request)
 	const hostname = request.headers.get('host')?.toLowerCase().split(':')[0]
+	const projectSite = hostname && projectSitesByHost.get(hostname)
 
-	if (hostname !== 'lega.localhost' || !response.ok) {
+	if (!projectSite || !response.ok) {
 		return response
 	}
 
@@ -24,16 +27,12 @@ export function proxy(request: NextRequest) {
 	)
 
 	const [, locale, ...segments] = url.pathname.split('/')
-	const publicPath = segments.join('/')
 
-	if (
-		!hasLocale(routing.locales, locale) ||
-		(publicPath !== '' && publicPath !== 'guide')
-	) {
+	if (!hasLocale(routing.locales, locale)) {
 		return new NextResponse(null, { status: 404 })
 	}
 
-	url.pathname = `/${locale}/project-sites/lega${publicPath ? `/${publicPath}` : ''}`
+	url.pathname = `/${[locale, 'sites', projectSite, ...segments].join('/')}`
 
 	return NextResponse.rewrite(url, { headers: response.headers })
 }
