@@ -37,8 +37,8 @@ theming model as its upstream component patterns. Follow that contract without t
 
 The shadcn/ui wrapper exists to place the client-only `next-themes` provider behind a correct Client Component boundary
 and forward its props. This application does not need an equivalent wrapper: `@wrksz/themes/next` already supplies a
-  Next-specific Server Component that inserts the pre-hydration script. The shared `Providers` component composes it
-  for each site document.
+Next-specific Server Component that inserts the pre-hydration script. The shared `Providers` component composes it
+for each site document.
 
 The intentionally bare `<ThemeProvider>` currently matches the relevant shadcn/ui configuration through the pinned
 `@wrksz/themes` defaults:
