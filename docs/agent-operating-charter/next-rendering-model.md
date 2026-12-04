@@ -55,9 +55,9 @@
 
 ## Error Boundaries
 
-Keep both boundaries. `[locale]/(site)/error.tsx` renders inside the site shell. `global-error.tsx` replaces the failed
-root layout. It uses the [standalone document setup](layouts-and-shell.md) and its own fallback text. The locale layout
-supplies the `ErrorPage` namespace for the localized client boundary.
+Keep both boundaries. `[locale]/(site)/error.tsx` renders inside the Nodzimo shell. The shared `SiteDocument` supplies
+the `ErrorPage` namespace for the localized client boundary. `global-error.tsx` replaces a failed root layout and uses
+the [standalone document setup](layouts-and-shell.md#standalone-fallbacks) and its own fallback text.
 
 The [Next error-file API](https://nextjs.org/docs/app/api-reference/file-conventions/error) supplies `error: unknown`
 and `retry: () => void`. Use the stable `retry` prop directly for the button; build success does not prove that a

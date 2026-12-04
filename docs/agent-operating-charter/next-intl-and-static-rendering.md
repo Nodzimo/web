@@ -7,12 +7,13 @@ first, otherwise awaits `rootParams.locale()`, validates with `hasLocale`, and l
 namespace import follows the [next-intl routing setup](https://next-intl.dev/docs/routing/setup#with-nextroot-params);
 `localeOverride` is a local alias distinguishing an explicit translation locale from the route value.
 
-The root layout must be `src/app/[locale]/layout.tsx`: Next generates root-parameter getters from dynamic segments
-at or above that layout. A pass-through `src/app/layout.tsx` would move `[locale]` below the root layout and break this
-contract. See [Next root parameters](https://nextjs.org/docs/app/api-reference/functions/next-root-params).
+Keep `[locale]` at or above every localized [site root layout](layouts-and-shell.md#site-root-layouts). Next.js generates
+root-parameter getters from dynamic segments at or above the root layout. A pass-through `src/app/layout.tsx` would move
+`[locale]` below that boundary. [Next.js root parameters](https://nextjs.org/docs/app/api-reference/functions/next-root-params)
 
-Keep `generateStaticParams` in the locale layout to prerender the supported locales. Server pages and metadata use
-`useTranslations`, `getTranslations`, and `getLocale` directly. The former `setRequestLocale` calls, static-locale
+Each site root exports `generateStaticParams` using the shared `getLocaleStaticParams` helper to prerender the supported
+locales. Server pages and metadata use `useTranslations`, `getTranslations`, and `getLocale` directly. The former
+`setRequestLocale` calls, static-locale
 helpers, and metadata-translation wrapper belonged to the legacy setup; do not restore them alongside root parameters.
 Root getters are server-only and are not available in Route Handlers or Server Actions. Outside the localized route
 context, provide an explicit supported locale to next-intl APIs instead of assuming a root parameter exists.
@@ -32,20 +33,20 @@ registers the formats at runtime. The server-rendered `NextIntlClientProvider` i
   `metadata` and `generateMetadata` from one route segment.
 - Resolve interactive labels in Server Component wrappers and pass serializable data to narrow Client Components.
   Do not send a leaf namespace through the route provider when its labels can be prepared on the server.
-- Client error boundaries are an intentional exception: the locale layout passes only `ErrorPage` messages to
-  `NextIntlClientProvider`. The [error-boundary contract](next-rendering-model.md#error-boundaries) explains that scope.
-- Keep `src/app/sitemap.ts`; build localized URLs with `getPathname` and `routing.locales`. Locale-prefixed default URLs
-  are canonical; `/` is the locale-detection entry point. The small static route set uses one entry per route with
+- Client error boundaries receive the `ErrorPage` namespace through `NextIntlClientProvider`. The
+  [error-boundary contract](next-rendering-model.md#error-boundaries) explains that scope.
+- `src/app/sitemap.ts` indexes the Nodzimo hub only. Build localized URLs with `getPathname` and `routing.locales`.
+  Keep the locale prefix even for the default locale. `/` is the locale-detection entry point. Use one entry per route with
   `alternates.languages`, rather than duplicated per-locale entries without distinct metadata.
 
 ## Not-Found Boundaries
 
-- `src/app/[locale]/(site)/not-found.tsx` is a translated fallback inside the site shell. The static `[...rest]` page
+- `src/app/[locale]/(site)/not-found.tsx` is a translated fallback inside the Nodzimo shell. The static `[...rest]` page
   calls `notFound()` for unknown localized paths. Do not replace this boundary with a global-only 404.
 - `src/app/global-not-found.tsx` handles unmatched routes outside that shell. Keep `experimental.globalNotFound: true`:
   this is the documented opt-in for a global fallback with a dynamic root layout. A bundler accepting the file without
   the flag does not establish a supported configuration. See [Next not-found files](https://nextjs.org/docs/app/api-reference/file-conventions/not-found).
-- The global fallback has no locale layout or providers. It uses a fixed neutral-language document and a plain link to
+- The global fallback runs outside the site roots. It uses a fixed neutral-language document and a plain link to
   `/`, where normal locale detection resumes. Do not read headers or cookies merely to localize it; this would add
   request-time behavior to a standalone fallback. Reuse the existing presentation without merging it into the localized
   error UI. Its CSS, fonts, and document ownership are defined in [Layouts And Shell](layouts-and-shell.md).
@@ -57,9 +58,10 @@ registers the formats at runtime. The server-rendered `NextIntlClientProvider` i
 
 ## Locale Switcher Boundary
 
-- Treat `src/app/[locale]/(site)/_components/locale-switcher.tsx` and `locale-switcher-select.tsx` as the reference
+- Treat `src/app/[locale]/_components/locale-switcher.tsx` and `locale-switcher-select.tsx` as the shared reference
   server/client split for localized interactive controls. The Server Component owns translations and prepared product
-  data; the Client Component owns navigation, transitions, and the interactive Select.
+  data. The Client Component owns transitions, the Select, and locale replacement of the current public route on the
+  same host.
 - Import RSC-safe flag icons from `@nodzimo/ui` in the Server Component, instantiate them there, and store each prepared
   icon as `ReactElement` beside its translated label and `Locale` value. Passing these ready elements through grouped
   props is supported RSC composition and avoids duplicating a locale-to-icon mapping in the client.

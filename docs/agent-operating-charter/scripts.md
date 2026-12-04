@@ -5,27 +5,27 @@
 - `bun run project:audit` is the main non-build audit button. It runs route type generation/checking, Biome checks,
   i18n validation, Dependency Cruiser checks, and dependency update visibility checks.
 - `bun run project:verify` is the main full verification button. It installs dependencies, runs `project:audit`, then
-  runs the production Next build.
+  runs the production Next.js build.
 
 ## App Runtime Scripts
 
-- `bun run dev` starts the regular Next dev server on port `3100`.
+- `bun run dev` starts the regular Next.js dev server on port `3100`.
 - `bun run dev:https` starts the dev server on port `3200` with experimental HTTPS.
 - `bun run dev:webpack` starts the dev server on port `3150` with webpack instead of the default bundler.
 - `bun run build` runs `next build --debug`.
-- `bun run start` starts the built Next app.
+- `bun run start` starts the built Next.js app.
 - `bun run start:preview` builds the app and starts it on port `3300`.
 - `bun run start:cpu-prof` starts the built app on port `3400` with experimental CPU profiling.
 
 ## Analysis Scripts
 
-- `bun run analyze` runs Next's experimental analyzer.
-- `bun run analyze:info` prints Next environment information.
+- `bun run analyze` runs the experimental Next.js analyzer.
+- `bun run analyze:info` prints Next.js environment information.
 - `bun run analyze:output` runs the analyzer with output enabled.
 
 ## Check Scripts
 
-- `bun run type:gen` generates Next route types.
+- `bun run type:gen` generates Next.js route types.
 - `bun run type:check` generates route types and runs `tsc` with `noEmit` set in `tsconfig.json`.
 - `bun run check:lint` runs Biome checks.
 - `bun run check:deps` runs Dependency Cruiser against `src`.
@@ -40,10 +40,10 @@
 
 ## Cleanup Scripts
 
-- `bun run clean:next` removes generated Next artifacts.
+- `bun run clean:next` removes generated Next.js artifacts.
 - `bun run clean:modules` removes dependency installs.
 - `bun run clean:certs` removes local HTTPS certificates.
-- `bun run clean:all` removes generated Next artifacts, dependency installs, and local HTTPS certificates.
+- `bun run clean:all` removes generated Next.js artifacts, dependency installs, and local HTTPS certificates.
 - `bun run clean:ports` uses `fkill-cli` to free the known local development ports: `3100`, `3150`, `3200`, `3300`,
   and `3400`. Ports must stay prefixed with `:` in the script because bare numbers are process ids for `fkill`.
 
@@ -67,9 +67,9 @@
 
 - `bun run ui-kit:add` installs the sibling UI-kit tarball from `../ui/ui.tgz`.
 - `bun run ui-kit:remove` removes the installed UI-kit package.
-- `bun run ui-kit:reinstall` removes and reinstall the sibling UI-kit tarball.
-- `bun run ui-kit:link` links the UI kit through Bun. Prefer published package or tarball testing for Next/Turbopack;
-  see [UI Kit Consumption](ui-kit-consumption.md).
+- `bun run ui-kit:reinstall` reinstalls the UI kit from the sibling tarball.
+- `bun run ui-kit:link` links the UI kit through Bun. For Next.js with Turbopack, prefer testing with the published
+  package or a tarball. See [UI Kit Consumption](ui-kit-consumption.md).
 
 ## Git Helper Scripts
 

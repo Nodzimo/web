@@ -7,7 +7,7 @@ and must not be extrapolated linearly to a larger route count.
 
 ## React Compiler
 
-`reactCompiler: true` enables Next's supported integration. Do not add the experimental
+`reactCompiler: true` enables the supported React Compiler integration in Next.js. Do not add the experimental
 `turbopackRustReactCompiler` flag yet. In the comparison, native compilation reduced median cold full-build time from
 17.6 s to 14.6 s, while warm builds were 9.9 s versus 9.4 s. Both variants still performed route generation and type
 checking, so faster compilation alone did not determine the decision.
@@ -20,17 +20,17 @@ behavior. [Revisit native compilation](../../backlog/reassess-native-react-compi
 
 ## TypeScript
 
-Retain TypeScript 6 because of tooling compatibility, not because the current Next release lacks TypeScript 7 support.
-Next's [project-local CLI integration](https://nextjs.org/docs/app/api-reference/config/typescript#using-typescript-7)
+Retain TypeScript 6 because of tooling compatibility. Next.js already supports TypeScript 7. The
+[project-local CLI integration](https://nextjs.org/docs/app/api-reference/config/typescript#using-typescript-7)
 is now the default; `experimental.useTypeScriptCli: true` would repeat that default. The earlier missing-Compiler-API
-setup failure no longer describes the current Next path. Do not switch package managers or add a compatibility shim
-based on that obsolete diagnosis.
+setup failure no longer occurs with the current Next.js integration. Do not switch package managers or add a
+compatibility shim based on that obsolete diagnosis.
 
 If an automatic installer invokes another package manager and leaves a mixed `node_modules` installation, stop the
 running processes, remove the mixed installation, and reinstall with Bun from the agreed lockfile. Restore the intended
 manifest and lockfile first if the installer changed them; do not modify application code to repair an installation.
 
-The isolated TypeScript 7.0.2 comparison passed Next route generation, app type checking, and production builds.
+The isolated TypeScript 7.0.2 comparison passed Next.js route generation, app type checking, and production builds.
 Median `type:check` time fell from 5.26 s to 1.65 s; non-incremental `tsc` fell from 4.74 s to 0.57 s. However,
 Dependency Cruiser 18.9 lost all 11 type-only edges and classified nine formerly resolved alias edges as `undetermined`,
 while still reporting no violations. A green exit therefore concealed a weaker architecture check. Keep the existing
@@ -41,7 +41,7 @@ semantics; do not remove the graph gate to obtain the speedup.
 
 Keep `@tailwindcss/postcss`. The official [`@tailwindcss/turbopack` loader](https://github.com/tailwindlabs/tailwindcss/tree/v4.3.5/packages/@tailwindcss-turbopack)
 is another adapter to the same Tailwind compiler, Oxide scanner, and optimizer, not a new rendering or Rust upgrade.
-The comparison used Tailwind 4.3.5 and Next 16.4.6. Across 30 Turbopack builds, application CSS was byte-identical and
+The comparison used Tailwind 4.3.5 and Next.js 16.4.6. Across 30 Turbopack builds, application CSS was byte-identical and
 localized prerendering stayed unchanged.
 
 | Integration        | Median cold full build | Median warm full build |

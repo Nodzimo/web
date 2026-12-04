@@ -96,8 +96,7 @@ See [docs/agent-operating-charter/biome-policy.md](docs/agent-operating-charter/
 
 ## App Router Structure
 
-Route-owned code should stay colocated with route segments, while genuinely shared UI primitives belong under
-`src/components`.
+Keep route-owned code with its segment. Proxy maps project hosts to their routes inside the same Next.js application.
 
 See [docs/agent-operating-charter/app-router-structure.md](docs/agent-operating-charter/app-router-structure.md).
 
@@ -110,8 +109,7 @@ See [docs/agent-operating-charter/exports.md](docs/agent-operating-charter/expor
 
 ## Layouts And Shell
 
-The locale root layout and standalone fallbacks preserve document ownership, app CSS order, thin providers, and shared
-font setup.
+Each site owns its root layout and shares document composition. Standalone fallbacks own their own documents.
 
 See [docs/agent-operating-charter/layouts-and-shell.md](docs/agent-operating-charter/layouts-and-shell.md).
 

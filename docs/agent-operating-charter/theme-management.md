@@ -37,8 +37,8 @@ theming model as its upstream component patterns. Follow that contract without t
 
 The shadcn/ui wrapper exists to place the client-only `next-themes` provider behind a correct Client Component boundary
 and forward its props. This application does not need an equivalent wrapper: `@wrksz/themes/next` already supplies a
-Next-specific Server Component that inserts the pre-hydration script, while the route-local `Providers` component is
-already the application composition boundary.
+  Next-specific Server Component that inserts the pre-hydration script. The shared `Providers` component composes it
+  for each site document.
 
 The intentionally bare `<ThemeProvider>` currently matches the relevant shadcn/ui configuration through the pinned
 `@wrksz/themes` defaults:
@@ -68,9 +68,8 @@ through distracting intermediate colors.
 
 ## Layout And Provider Placement
 
-- `src/app/[locale]/layout.tsx` owns `<html>` and `<body>` for normal localized routes. Put the theme hydration contract
-  on its `<html>` element.
-- Keep the application-wide `ThemeProvider` in the route-local `Providers` composition component, outside
+- `SiteDocument` applies the theme hydration contract to `<html>` for each localized site root.
+- Keep `ThemeProvider` in the shared `Providers` composition component, outside
   `NextIntlClientProvider`. The providers do not depend on one another, but theme is the broader concern.
 - Import `ThemeProvider` from `@wrksz/themes/next`. It is an async Server Component and the `Providers` composition file
   must not be marked `'use client'`.
@@ -106,6 +105,8 @@ difference; it should not be moved to broad descendants or used to hide unrelate
 
 - Keep the default `localStorage` mode. The pre-hydration script applies the stored or system theme before paint, so it
   avoids a visible theme flash while preserving static generation.
+- Theme preferences are origin-scoped. Nodzimo and Lega reuse the selector and persistence mechanism, and each host
+  stores its own selection. Cross-tab synchronization applies within one origin.
 - Do not enable `storage="cookie"` or `storage="hybrid"` by default. The Next provider reads `cookies()` for those
   modes, introducing request-time data and changing the localized routes' SSG behavior.
 - Consider cookie-backed storage only when server-rendered output genuinely depends on the saved theme and the project
@@ -115,7 +116,7 @@ difference; it should not be moved to broad descendants or used to hide unrelate
 
 ## Three-Way Selector Reference
 
-The route-local `ThemeToggle` / `ThemeToggleMenu` pair is the reference implementation for a small localized interactive
+The shared `ThemeToggle` / `ThemeToggleMenu` pair is the reference implementation for a small localized interactive
 control. It follows the same server-wrapper/client-leaf architecture as
 `LocaleSwitcher` / `LocaleSwitcherSelect`, with a component-specific item contract because theme options also carry
 icons.

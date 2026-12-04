@@ -19,10 +19,10 @@
 - Check official upgrade commands and codemods before planning manual framework migrations. Review their output;
   a successful package installation alone does not establish migration completeness. If an official runner fails,
   diagnose the runner separately rather than changing package managers or assuming the application migration is invalid.
-- For Next updates, read the installed docs under `node_modules/next/dist/docs/` before changing rendering, routing,
+- For Next.js updates, read the installed docs under `node_modules/next/dist/docs/` before changing rendering, routing,
   metadata, Turbopack, or App Router behavior.
 - For TypeScript major updates, treat framework integration as part of the update surface, not just `tsc --noEmit`.
-  Next's route type generation, `next.config.ts` loading, production build type checking, IDE language services, and
+  Route type generation, `next.config.ts` loading, production build type checking, IDE language services, and
   integration with `@nodzimo/ui` must all be compatible before updating the application.
 - For Biome updates, treat `biome.json` as part of the dependency update surface, even for patch updates. Check the
   schema/migration surface and prefer the local `bun run biome:migrate` script when migration is needed.

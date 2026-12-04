@@ -47,3 +47,11 @@
   `nui-interactive`, and `nui-links`. The link foundation intentionally styles descendant hyperlinks with the shared
   NUI recipe; use `nui-link` for an isolated hyperlink outside that scope and local utilities for intentional
   overrides. Do not duplicate the recipe in an unscoped global `a` rule or a consumer-owned React wrapper.
+
+## Site Token Overrides
+
+Keep the Tailwind input shared. Import site-specific CSS from the owning [root layout](layouts-and-shell.md#site-root-layouts)
+after `globals.css`. Lega's `theme.css` overrides `--nui-primary` and `--nui-primary-foreground` on `:root` and
+`:root.dark`. Existing semantic utilities and components consume those values, including overlays portaled under
+`body`. A wrapper scope below `body` would only cover its DOM descendants. Keep the palette out of the shared stylesheet
+and use the existing [theme class](theme-management.md#decision) for dark values.

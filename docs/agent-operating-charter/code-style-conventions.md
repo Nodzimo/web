@@ -42,7 +42,7 @@
 - Use `.ts` for TypeScript files without JSX.
 - Use `.tsx` for files that contain JSX.
 - Do not keep a `.tsx` extension only because the file is part of a React component folder.
-- Do not rename framework convention files in ways that conflict with Next's expected file names.
+- Preserve the file names required by Next.js conventions.
 - Do not rename generated files manually.
 - When renaming `.tsx` to `.ts` or `.ts` to `.tsx`, update local imports as needed and run TypeScript verification.
 
@@ -57,7 +57,7 @@
 ## Export Style Policy
 
 - Choose export style by file shape, not personal preference.
-- Use default exports only for Next framework convention files that require them, such as `page.tsx`, `layout.tsx`,
+- Use default exports only for Next.js convention files that require them, such as `page.tsx`, `layout.tsx`,
   `loading.tsx`, `not-found.tsx`, `error.tsx`, `template.tsx`, and config entry points.
 - Use direct named exports for small leaf files with one primary runtime export and maybe its local type.
 - Use a grouped export block at the end for compound or multipart files where many local declarations are intentionally
