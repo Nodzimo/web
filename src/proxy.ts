@@ -1,7 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { hasLocale } from 'next-intl'
 import createMiddleware from 'next-intl/middleware'
-// noinspection ES6PreferShortImport
 import { routing } from './i18n/routing'
 
 const handleLocaleRouting = createMiddleware(routing)

@@ -1,9 +1,5 @@
 import { createNavigation } from 'next-intl/navigation'
 import { routing } from './routing'
 
-// Lightweight wrappers around Next.js' navigation
-// APIs that consider the routing configuration
-// ToDo: Удалить исключение:
-// noinspection JSUnusedGlobalSymbols
-export const { Link, redirect, usePathname, useRouter, getPathname } =
+export const { Link, usePathname, useRouter, getPathname } =
 	createNavigation(routing)
