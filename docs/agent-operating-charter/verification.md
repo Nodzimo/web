@@ -12,9 +12,8 @@
 - Prefer `bun run check:lint` for lint/style validation.
 - Use `bun run check:deps` for Dependency Cruiser validation. Use `bun run check:deps-graph` only when intentionally
   regenerating the SVG dependency graph; it requires Graphviz `dot` to be available on `PATH`.
-- Dependency Cruiser `no-orphans` may need narrow exceptions for Next.js file-convention modules that are consumed by
-  the framework instead of direct imports. Keep these exceptions specific and add them only as warnings appear; the
-  current exception for `src/app/[locale]/(site)/loading.tsx` is intentional.
+- Dependency Cruiser `no-orphans` has narrow exceptions for loading files Next.js consumes by convention. The project
+  site rule covers only `src/app/[locale]/sites/<id>/[...rest]/loading.ts` and applies to any site ID.
 - `i18n-check --unused` can report false positives for translation keys used through Server Component wrappers. Treat missing, invalid, and undefined keys as hard failures; review unused-key findings before removing
   translations.
 - Use `bun run build` when changes affect routing, rendering mode, i18n, metadata, fonts, providers, or App Router

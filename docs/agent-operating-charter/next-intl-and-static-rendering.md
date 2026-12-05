@@ -39,9 +39,13 @@ registers the formats at runtime. The server-rendered `NextIntlClientProvider` i
 
 ## Not-Found Boundaries
 
-- `src/app/[locale]/(site)/not-found.tsx` is a translated fallback inside the Nodzimo shell. The static `[...rest]` page
-  calls `notFound()` for unknown localized paths. Do not replace this boundary with a global-only 404.
-- `src/app/global-not-found.tsx` handles unmatched routes outside that shell. Keep `experimental.globalNotFound: true`:
+- Each site root has a `not-found.tsx` that default-exports the shared
+  [SiteNotFound](../../src/app/%5Blocale%5D/_components/site-not-found.tsx) component. It renders in the selected shell,
+  and its locale-aware `/` link returns to the current host's localized home.
+- Each localized route tree has a static `[...rest]/page.ts` that calls `notFound()` for unknown localized paths.
+  In a project site tree, `[...rest]/loading.ts` supplies the segment's Suspense boundary with a `null` fallback.
+  This keeps the catch-all from displaying a loading indicator before the localized 404.
+- `src/app/global-not-found.tsx` handles unmatched routes outside the site shells. Keep `experimental.globalNotFound: true`:
   this is the documented opt-in for a global fallback with a dynamic root layout. A bundler accepting the file without
   the flag does not establish a supported configuration. See [Next not-found files](https://nextjs.org/docs/app/api-reference/file-conventions/not-found).
 - The global fallback runs outside the site roots. It uses a fixed neutral-language document and a plain link to

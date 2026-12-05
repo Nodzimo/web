@@ -51,7 +51,7 @@
 ## Site Token Overrides
 
 Keep the Tailwind input shared. Import site-specific CSS from the owning [root layout](layouts-and-shell.md#site-root-layouts)
-after `globals.css`. Lega's `theme.css` overrides `--nui-primary` and `--nui-primary-foreground` on `:root` and
+after `globals.css`. A site palette overrides `--nui-primary` and `--nui-primary-foreground` on `:root` and
 `:root.dark`. Existing semantic utilities and components consume those values, including overlays portaled under
 `body`. A wrapper scope below `body` would only cover its DOM descendants. Keep the palette out of the shared stylesheet
 and use the existing [theme class](theme-management.md#decision) for dark values.

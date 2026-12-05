@@ -105,8 +105,8 @@ difference; it should not be moved to broad descendants or used to hide unrelate
 
 - Keep the default `localStorage` mode. The pre-hydration script applies the stored or system theme before paint, so it
   avoids a visible theme flash while preserving static generation.
-- Theme preferences are origin-scoped. Nodzimo and Lega reuse the selector and persistence mechanism, and each host
-  stores its own selection. Cross-tab synchronization applies within one origin.
+- Theme preferences are origin-scoped. Sites share the selector and persistence mechanism, and each host stores its
+  own selection. Cross-tab synchronization applies within one origin.
 - Do not enable `storage="cookie"` or `storage="hybrid"` by default. The Next provider reads `cookies()` for those
   modes, introducing request-time data and changing the localized routes' SSG behavior.
 - Consider cookie-backed storage only when server-rendered output genuinely depends on the saved theme and the project
