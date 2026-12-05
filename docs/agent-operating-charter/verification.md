@@ -21,6 +21,7 @@
   special files.
 - Watch the build route table. Expected healthy output for current localized routes is static/SSG, not `ƒ Dynamic`,
   except middleware/proxy.
+- When a host, site route, or search metadata changes, use the [site verification checks](app-router-structure.md#verify-a-site-change).
 
 - For [Tailwind input](styling.md#tailwind-and-global-css) changes, inspect the CSS served by the production build.
   Confirm one Preflight and check representative app and NUI utilities for duplicates. Verify responsive rules at

@@ -35,9 +35,7 @@ registers the formats at runtime. The server-rendered `NextIntlClientProvider` i
   Do not send a leaf namespace through the route provider when its labels can be prepared on the server.
 - Client error boundaries receive the `ErrorPage` namespace through `NextIntlClientProvider`. The
   [error-boundary contract](next-rendering-model.md#error-boundaries) explains that scope.
-- `src/app/sitemap.ts` indexes the Nodzimo hub only. Build localized URLs with `getPathname` and `routing.locales`.
-  Keep the locale prefix even for the default locale. `/` is the locale-detection entry point. Use one entry per route with
-  `alternates.languages`, rather than duplicated per-locale entries without distinct metadata.
+- Follow [Search Metadata](app-router-structure.md#search-metadata) for canonical URLs, language links, and sitemaps.
 
 ## Not-Found Boundaries
 

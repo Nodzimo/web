@@ -3,7 +3,7 @@
 ## Site Root Layouts
 
 - `src/app/[locale]/(site)/layout.tsx` is Nodzimo's root layout and owns its metadata, header, sidebar, and footer.
-  The `(site)` route group stays out of URLs. `src/app/[locale]/project-sites/lega/layout.tsx` is Lega's root layout
+  The `(site)` route group stays out of URLs. `src/app/[locale]/sites/lega/layout.tsx` is Lega's root layout
   and owns its metadata and shell. Keep `src/app` and `src/app/[locale]` free of a shared layout so each site owns its
   document and provider composition. A cross-site transition loads a new document.
   [Next.js root layouts](https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layout)
