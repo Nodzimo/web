@@ -8,6 +8,12 @@
 - Use relative imports for nearby route-local modules and `@/` for imports across application areas. Follow the
   [direct import convention](exports.md) in both cases.
 
+## Hub Project Navigation
+
+The hub home page leads to the project showcase at `/projects`. Showcase entries use `/projects/<slug>` for their
+presentation and details. A detail page can link to the project's external destination or to a standalone project
+site. Give a project its own host and route tree when it needs an independent interface, navigation, or theme.
+
 ## Site And Host Routing
 
 One Next.js application serves the hub and its project sites. The [site registry](../../src/sites/registry.ts)
