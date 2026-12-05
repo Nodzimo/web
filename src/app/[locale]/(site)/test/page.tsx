@@ -2,14 +2,17 @@ import { Card } from '@nodzimo/ui'
 import { Button } from '@nodzimo/ui/client'
 import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { SITES } from '@/sites/registry'
+import { getSiteAlternates } from '@/sites/urls'
 import { ThrowErrorButton } from './_components/throw-error-button'
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('TestPage')
 
 	return {
+		alternates: getSiteAlternates(SITES.hub, '/test', await getLocale()),
 		title: t('title'),
 	}
 }

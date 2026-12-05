@@ -10,14 +10,21 @@ import {
 import { Badge } from '@nodzimo/ui/client'
 import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { SITES } from '@/sites/registry'
+import { getSiteAlternates } from '@/sites/urls'
 import { NODZIMO_UI_NAME } from './nodzimo-ui/project'
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('ProjectsPage')
 	const navigation = await getTranslations('Navigation')
-	return { description: t('description'), title: navigation('projects') }
+
+	return {
+		alternates: getSiteAlternates(SITES.hub, '/projects', await getLocale()),
+		description: t('description'),
+		title: navigation('projects'),
+	}
 }
 
 export default function ProjectsPage() {

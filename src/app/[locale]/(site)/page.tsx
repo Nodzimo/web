@@ -1,5 +1,13 @@
+import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
+import { getLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { SITES } from '@/sites/registry'
+import { getSiteAlternates } from '@/sites/urls'
+
+export async function generateMetadata(): Promise<Metadata> {
+	return { alternates: getSiteAlternates(SITES.hub, '/', await getLocale()) }
+}
 
 export default function IndexPage() {
 	const t = useTranslations('IndexPage')

@@ -4,21 +4,18 @@ type Site = {
 	id: string
 	hostname: string
 	localHostname: string
-	htmlAlternates: boolean
-	sitemapPaths: readonly SiteHref[] | null
+	sitemapPaths: readonly SiteHref[]
 }
 
 export const SITES = {
 	hub: {
 		hostname: 'nodzimo.com',
-		htmlAlternates: false,
 		id: 'hub',
 		localHostname: 'localhost',
-		sitemapPaths: null, // The hub keeps its existing sitemap entries
+		sitemapPaths: ['/', '/projects', '/projects/nodzimo-ui', '/test'],
 	},
 	lega: {
 		hostname: 'lega.nodzimo.com',
-		htmlAlternates: true,
 		id: 'lega',
 		localHostname: 'lega.localhost',
 		sitemapPaths: ['/', '/guide'],

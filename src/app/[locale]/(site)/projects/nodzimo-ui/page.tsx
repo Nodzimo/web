@@ -1,12 +1,23 @@
 import { NodzimoSymbolIcon } from '@nodzimo/ui'
 import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { SITES } from '@/sites/registry'
+import { getSiteAlternates } from '@/sites/urls'
 import { NODZIMO_UI_NAME } from './project'
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('NodzimoUiProject')
-	return { description: t('description'), title: NODZIMO_UI_NAME }
+
+	return {
+		alternates: getSiteAlternates(
+			SITES.hub,
+			'/projects/nodzimo-ui',
+			await getLocale(),
+		),
+		description: t('description'),
+		title: NODZIMO_UI_NAME,
+	}
 }
 
 export default function NodzimoUiPage() {

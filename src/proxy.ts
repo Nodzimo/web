@@ -4,9 +4,7 @@ import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
 import { getSiteByHost, SITES } from './sites/registry'
 
-const handleLocaleRouting = createMiddleware(routing)
-
-const handleLocaleRoutingWithoutHeaderAlternates = createMiddleware({
+const handleLocaleRouting = createMiddleware({
 	...routing,
 	alternateLinks: false,
 })
@@ -20,10 +18,7 @@ export function proxy(request: NextRequest) {
 	}
 
 	const site = getSiteByHost(request.headers.get('host'))
-
-	const response = site.htmlAlternates
-		? handleLocaleRoutingWithoutHeaderAlternates(request)
-		: handleLocaleRouting(request)
+	const response = handleLocaleRouting(request)
 
 	if (site === SITES.hub || !response.ok) {
 		return response
