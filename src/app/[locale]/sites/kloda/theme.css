@@ -1,0 +1,10 @@
+:root {
+	--nui-primary: #b94100;
+	--nui-primary-foreground: #fff7f0;
+}
+
+/* biome-ignore lint/nursery/noUnusedClasses: The theme provider adds dark at runtime */
+:root.dark {
+	--nui-primary: #ff813d;
+	--nui-primary-foreground: #271205;
+}

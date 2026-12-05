@@ -3,11 +3,11 @@
 ## Site Root Layouts
 
 - `src/app/[locale]/(site)/layout.tsx` is Nodzimo's root layout and owns its metadata, header, sidebar, and footer.
-  The `(site)` route group stays out of URLs. `src/app/[locale]/sites/lega/layout.tsx` is Lega's root layout
-  and owns its metadata and shell. Keep `src/app` and `src/app/[locale]` free of a shared layout so each site owns its
-  document and provider composition. A cross-site transition loads a new document.
+  The `(site)` route group stays out of URLs. Each project site owns its metadata and shell in
+  `src/app/[locale]/sites/<site>/layout.tsx`. Keep `src/app` and `src/app/[locale]` free of a shared layout so each
+  site owns its document and provider composition. A cross-site transition loads a new document.
   [Next.js root layouts](https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layout)
-- Compose both roots with `SiteDocument` from `src/app/[locale]/_components`. It renders `<html>` and `<body>` and
+- Compose each root with `SiteDocument` from `src/app/[locale]/_components`. It renders `<html>` and `<body>` and
   supplies the shared `Providers`. Reuse the locale and theme controls from that same directory. Keep site navigation
   and site-only providers in the owning layout. Shared provider code runs separately in each document.
 - Keep `next/font` variables in `src/app/_lib/fonts.ts` for `SiteDocument` and the standalone fallbacks.

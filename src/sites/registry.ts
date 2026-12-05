@@ -14,6 +14,12 @@ export const SITES = {
 		localHostname: 'localhost',
 		sitemapPaths: ['/', '/projects', '/projects/nodzimo-ui', '/test'],
 	},
+	kloda: {
+		hostname: 'kloda.nodzimo.com',
+		id: 'kloda',
+		localHostname: 'kloda.localhost',
+		sitemapPaths: ['/'],
+	},
 	lega: {
 		hostname: 'lega.nodzimo.com',
 		id: 'lega',

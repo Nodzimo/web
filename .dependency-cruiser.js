@@ -27,7 +27,7 @@ module.exports = {
 					'(^|/)tsconfig[.]json$', // TypeScript config
 					'(^|/)(?:babel|webpack)[.]config[.](?:js|cjs|mjs|ts|cts|mts|json)$', // other configs
 					'^src/app/\\[locale\\]/\\(site\\)/loading[.]tsx$', // Next.js route loading convention
-					'^src/app/\\[locale\\]/sites/lega/\\[\\.\\.\\.rest\\]/loading[.]ts$', // Next.js 404 rendering boundary
+					'^src/app/\\[locale\\]/sites/[^/]+/\\[\\.\\.\\.rest\\]/loading[.]ts$', // Next.js 404 rendering boundary
 				],
 			},
 			name: 'no-orphans',
