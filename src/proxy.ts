@@ -2,26 +2,30 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { hasLocale } from 'next-intl'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
+import { getSiteByHost, SITES } from './sites/registry'
 
 const handleLocaleRouting = createMiddleware(routing)
 
-const projectSitesByHost = new Map([
-	['lega.localhost', 'lega'],
-	['lega.nodzimo.com', 'lega'],
-])
+const handleLocaleRoutingWithoutHeaderAlternates = createMiddleware({
+	...routing,
+	alternateLinks: false,
+})
 
 export function proxy(request: NextRequest) {
-	const [, firstSegment, secondSegment] = request.nextUrl.pathname.split('/')
+	const { pathname } = request.nextUrl
+	const [firstSegment, secondSegment] = pathname.slice(1).split('/')
 
 	if (firstSegment === 'sites' || secondSegment === 'sites') {
 		return new NextResponse(null, { status: 404 })
 	}
 
-	const response = handleLocaleRouting(request)
-	const hostname = request.headers.get('host')?.toLowerCase().split(':')[0]
-	const projectSite = hostname && projectSitesByHost.get(hostname)
+	const site = getSiteByHost(request.headers.get('host'))
 
-	if (!projectSite || !response.ok) {
+	const response = site.htmlAlternates
+		? handleLocaleRoutingWithoutHeaderAlternates(request)
+		: handleLocaleRouting(request)
+
+	if (site === SITES.hub || !response.ok) {
 		return response
 	}
 
@@ -29,13 +33,15 @@ export function proxy(request: NextRequest) {
 		response.headers.get('x-middleware-rewrite') ?? request.url,
 	)
 
-	const [, locale, ...segments] = url.pathname.split('/')
+	const [locale] = url.pathname.slice(1).split('/')
 
 	if (!hasLocale(routing.locales, locale)) {
 		return new NextResponse(null, { status: 404 })
 	}
 
-	url.pathname = `/${[locale, 'sites', projectSite, ...segments].join('/')}`
+	const localePrefix = `/${locale}`
+	const pagePath = url.pathname.slice(localePrefix.length)
+	url.pathname = `${localePrefix}/sites/${site.id}${pagePath}`
 
 	return NextResponse.rewrite(url, { headers: response.headers })
 }

@@ -1,16 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { headers } from 'next/headers'
 import type { Locale } from 'next-intl'
-import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+import { getSiteByHost, SITES } from '@/sites/registry'
+import { getSiteUrl, type SiteHref } from '@/sites/urls'
 
-const HOST = 'https://nodzimo.com'
-
-type Href = keyof typeof routing.pathnames
+const HUB_SITEMAP_LAST_MODIFIED = new Date()
 
 type SitemapEntry = MetadataRoute.Sitemap[number]
 
 type SitemapRoute = {
-	href: Href
+	href: SiteHref
 } & Pick<SitemapEntry, 'changeFrequency' | 'priority'>
 
 const SITEMAP_ROUTES = [
@@ -36,21 +36,17 @@ const SITEMAP_ROUTES = [
 	},
 ] as const satisfies readonly SitemapRoute[]
 
-function getUrl(locale: Locale, href: Href) {
-	return HOST + getPathname({ href, locale })
-}
-
 type LanguageAlternates = Record<Locale, string>
 
-function getLanguageAlternates(href: Href): LanguageAlternates {
+function getLanguageAlternates(href: SiteHref): LanguageAlternates {
 	return Object.fromEntries(
 		routing.locales.map((locale: Locale): [Locale, string] => {
-			return [locale, getUrl(locale, href)]
+			return [locale, getSiteUrl(SITES.hub, href, locale)]
 		}),
 	) as LanguageAlternates
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+function getHubSitemap(): MetadataRoute.Sitemap {
 	return SITEMAP_ROUTES.map(
 		({ href, changeFrequency, priority }): SitemapEntry => {
 			return {
@@ -58,10 +54,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
 					languages: getLanguageAlternates(href),
 				},
 				changeFrequency,
-				lastModified: new Date(),
+				lastModified: HUB_SITEMAP_LAST_MODIFIED,
 				priority,
-				url: getUrl(routing.defaultLocale, href),
+				url: getSiteUrl(SITES.hub, href, routing.defaultLocale),
 			}
 		},
+	)
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+	const site = getSiteByHost((await headers()).get('host'))
+
+	if (!site.sitemapPaths) {
+		return getHubSitemap()
+	}
+
+	return site.sitemapPaths.flatMap((href) =>
+		routing.locales.map((locale) => ({ url: getSiteUrl(site, href, locale) })),
 	)
 }

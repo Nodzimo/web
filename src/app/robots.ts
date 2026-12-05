@@ -1,11 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { headers } from 'next/headers'
+import { getSiteByHost } from '@/sites/registry'
+import { getSiteOrigin } from '@/sites/urls'
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+	const site = getSiteByHost((await headers()).get('host'))
+
 	return {
 		rules: {
 			allow: '/',
 			userAgent: '*',
 		},
-		sitemap: 'https://nodzimo.com/sitemap.xml',
+		sitemap: `${getSiteOrigin(site)}/sitemap.xml`,
 	}
 }
