@@ -5,7 +5,10 @@ import { routing } from './i18n/routing'
 
 const handleLocaleRouting = createMiddleware(routing)
 
-const projectSitesByHost = new Map([['lega.localhost', 'lega']])
+const projectSitesByHost = new Map([
+	['lega.localhost', 'lega'],
+	['lega.nodzimo.com', 'lega'],
+])
 
 export function proxy(request: NextRequest) {
 	const [, firstSegment, secondSegment] = request.nextUrl.pathname.split('/')
