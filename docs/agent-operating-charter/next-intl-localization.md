@@ -1,11 +1,11 @@
 # next-intl Localization
 
 - Treat `messages/en.json` as the default locale and primary translation source.
-- Treat `messages/ru.json` as the author's native-language context for tone, jokes, cultural references, and intent.
+- Consult `messages/ru.json` for tone, jokes, cultural references, and intent.
 - Generate secondary locales from English while consulting Russian when wording is ambiguous.
 - Keep locale order grouped by product intent:
   - `en`: default/canonical source.
-  - `ru`: author's native-language context.
+  - `ru`: Russian reference for tone and intent.
   - `be`, `uk`: nearby Slavic block.
   - `de`, `fr`, `it`, `es`: European block.
   - `ar`: Modern Standard Arabic for broad Arabic UI use.
@@ -23,6 +23,8 @@
   locale. Do not flatten or reorder the selector to match the routing list.
 - Do not invent dialect-specific Arabic, Traditional Chinese, regional Japanese variants, or alternate European regional
   variants unless the user explicitly asks.
+- Language detection can fall back to English for a Traditional Chinese preference when the browser supplies no other
+  supported language. A direct `/zh` link and the locale switcher still select Simplified Chinese.
 - Preserve ICU expressions exactly:
   - variables like `{name}`, `{count}`, `{locale}`
   - select/plural argument names

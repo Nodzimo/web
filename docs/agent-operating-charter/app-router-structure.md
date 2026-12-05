@@ -27,8 +27,9 @@ configure the ingress to forward only the public hosts intended for this applica
 
 1. For a new site, register its ID, canonical hostname, local hostname, and public `sitemapPaths` in the site registry.
    Create `src/app/[locale]/sites/<id>` with its root layout, home page, and localized 404 handling. Use Lega's route tree
-   as the reference. The ingress forwards the canonical hostname to this deployment, terminates TLS, and redirects
-   HTTP, `www`, and any configured aliases permanently to the canonical HTTPS URL.
+   as the reference. Expose the public hostname after the registry entry and route tree are deployed. The ingress
+   preserves the host, terminates TLS, and redirects HTTP, `www`, and configured aliases permanently to the canonical
+   HTTPS URL.
 2. Put each new page in the route tree that owns it. Add its public route pattern to
    [next-intl routing](../../src/i18n/routing.ts) when it needs a new typed pathname. Use public paths in links,
    metadata, and the registry. Next.js routes the page without a corresponding entry in Proxy.
@@ -73,7 +74,8 @@ HTTP checks on the public hosts after deployment. See [App Runtime Scripts](scri
 - Open a localized deep link on the new host and on an existing host. Verify the expected shell, theme, locale switch,
   and a localized 404. Request an internal `/en/sites/<id>/...` page directly and expect 404.
 - Check the build route table for static localized pages and inspect the initial HTML for the page's canonical URL,
-  reciprocal locale links, and `x-default`. Follow an unprefixed page URL to verify language selection.
+  reciprocal locale links, and `x-default`. On an unprefixed deep link, verify language detection with and without
+  a locale cookie. Check that the redirect retains the host, path, and query.
 - On each host, require HTTP 200 from `robots.txt` and `sitemap.xml`. Check that the robots directive points to that
   host's sitemap and that its entries resolve to successful public pages on the same HTTPS host.
 - On public hosts, verify that HTTP, `www`, and any enabled aliases redirect permanently to the canonical HTTPS URL

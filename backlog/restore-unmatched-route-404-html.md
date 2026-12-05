@@ -7,13 +7,14 @@ review_after: 2027-01-04
 
 ## Context
 
-On the evaluated Next 16.4.6, `/missing.file`, `/xx/missing.file`, and `/api/missing` returned status 404 but an empty
-`<html id="__next_error__">` shell without the fallback's initial content/styles. Hydration or the status code can hide
-this defect. Localized missing-page controls rendered complete HTML.
+On Next.js 16.5.0 in production mode, `/missing.file`, `/xx/missing.file`, and `/api/missing` returned HTTP 404 with
+an empty `<html id="__next_error__">` shell and zero stylesheet links on both hosts. A localized missing page
+(`/ar/no-such-page`) returned HTTP 404 with the Arabic RTL shell and styles. Hydration or the status code alone can hide
+the missing initial HTML.
 
-The empty-shell symptom was reproduced before and after the root-parameter migration on the same Next version; this
-comparison does not establish its first affected release. Removing the localized catch-all made the global fallback
-handle every miss, but discarded localized 404 behavior, so that workaround was rejected.
+The empty shell was also reproduced with Next.js 16.4.6 before and after the root-parameter migration. Keep the localized
+catch-all, whose removal sends ordinary localized misses to the global fallback. The fix for
+[navigation away from the global 404](https://github.com/vercel/next.js/pull/100592) addresses a different symptom.
 
 ## Outcome
 

@@ -11,10 +11,10 @@ On Next.js 16.4.6, the Nodzimo projects page entered a full-document reload loop
 confirmed that each HMR connection received a Turbopack `restart` for the same client chunk, followed by
 `location.reload()`. The loop continued after React Developer Tools was disabled.
 
-The affected session had Nodzimo and Lega open side by side. Split Screen, navigation, locale and theme changes, manual
-reloads, and an ordinary hot update did not reliably reproduce the trigger. A clean dev session and a production smoke
-test with both hosts did not reproduce the loop. The live HMR sequence matches the upstream reports. The initial trigger
-in this workspace remains unknown.
+The live HMR sequence matches the upstream reports. The initial trigger in this workspace remains unknown. On Next.js
+16.5.0, five to six restarts with a warm dev cache, both hosts open in Edge Split Screen, and navigation, locale, and
+theme changes did not reproduce the loop. The test in the upstream references is absent from the 16.5.0 tag, and this
+local result does not establish a fixing release.
 
 ## Outcome
 

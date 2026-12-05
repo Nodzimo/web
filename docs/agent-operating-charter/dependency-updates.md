@@ -32,6 +32,14 @@
 - Do not remove translations, generated declarations, lockfile entries, IDE settings, or dependency graph artifacts
   during dependency review unless the user explicitly asks for that cleanup.
 
+## Next.js Upgrades With Bun
+
+Keep dependency updates in Bun. Review the target release and its upgrade guide. Install the selected Next.js version
+with `bun add --exact next@<version>` and run individual codemods only when the release requires them for APIs used here.
+Inspect the manifest and lockfile after installation and run the [site verification checks](app-router-structure.md#verify-a-site-change).
+The [upgrade CLI compatibility record](../../backlog/verify-next-upgrade-with-bun.md) covers the package-manager
+selection issue.
+
 ## Toolchain Choices
 
 Retained compiler and CSS integrations, comparative measurements, and conditions for reconsidering alternatives live
